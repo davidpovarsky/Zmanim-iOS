@@ -1,0 +1,234 @@
+{
+  "at": "2026-12-02T15:10:12.811462+00:00",
+  "repository": "davidpovarsky/Zmanim-iOS",
+  "github_commit": "b90c78f795e27b2bafbb2b1e81f251de65e2e1ad",
+  "tree": "eecb047981ff1a4af88764fab09e20a9a0fa465d",
+  "archive": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/zmanim/preservation/zmanim-b90c78f-tracked-tree.tar.gz",
+  "archive_sha256": "710b29e07047b94525ebabe72e2490a53bfcb0e95ddaacbe528152e5ac64571a",
+  "archive_bytes": 21682,
+  "restored_path": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/zmanim/preservation/restored",
+  "status": "PASS",
+  "files": [
+    {
+      "path": ".github/workflows/build-unsigned-ipa.yml",
+      "mode": "100644",
+      "git_blob": "a37f96db37ced951381b9dbc5945155e78a1ae89",
+      "sha256": "4fa6c84556d5648061b6bac0b38be7f84ea908400be3b76ec892e354b6b22cbb",
+      "bytes": 3653
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "mode": "100644",
+      "git_blob": "3a33878220864eb5ebcbaffabdb1c56eb613fcf8",
+      "sha256": "fc27b86bb73b94f6f59200680241ae99eb5caad16960ebe944fddaef12086607",
+      "bytes": 1225
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "git_blob": "cc4ba0a4f89f023741a667a97a911e56e366bf5d",
+      "sha256": "875ba7e562883360ede81274c75770cba67eedb9212b97ddb9d2d161c44e4225",
+      "bytes": 118
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "git_blob": "5bd7037949596a7714fcd332ef40015aa8e6a16f",
+      "sha256": "47c0e559511b0c37ca754120abcdda4caf63fc014fdf1f4b4dead3dd59b54575",
+      "bytes": 1368
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "mode": "100644",
+      "git_blob": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08",
+      "sha256": "f9033d925786c49f4e0170a28b41cdcedf205090ce257628822c66f0cad1f311",
+      "bytes": 1330
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "git_blob": "3c3239adb0940ebbe68f6e817070b949e72b6772",
+      "sha256": "b5110e6d96095adde4f966342e540195197b0d41821c9816238694a5d19bbb69",
+      "bytes": 1189
+    },
+    {
+      "path": "Resources/en.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "git_blob": "8e8f57f16b8bc250a1693ee4fab6e39a6e7676dc",
+      "sha256": "858158e29b9b48087b51707a45acc35e136b54a4aed86462c38c94c446b74625",
+      "bytes": 61
+    },
+    {
+      "path": "Resources/en.lproj/Localizable.strings",
+      "mode": "100644",
+      "git_blob": "7fc65b413039cda93bbc76c3c05f4283186d0710",
+      "sha256": "7c73e334fadc215cb7281a1f7eaa7451543e5e9a2224fda97ab382809a15cda6",
+      "bytes": 81
+    },
+    {
+      "path": "Resources/he.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "git_blob": "89f808fa33ce67a1610716c25aa05d92d18e67e3",
+      "sha256": "070931ec3ba909d58ec54caa79cc036ab906925200e5dc76b8609238619ca0b5",
+      "bytes": 65
+    },
+    {
+      "path": "Resources/he.lproj/Localizable.strings",
+      "mode": "100644",
+      "git_blob": "ec6ac6ce78009d6cc7e96e0b75f7001604d53307",
+      "sha256": "99404460ce3c43362e09da817190b55d984e392a3e924b8d5b792122c4449954",
+      "bytes": 89
+    },
+    {
+      "path": "Sources/App/AppModel.swift",
+      "mode": "100644",
+      "git_blob": "899b651810b3fba713efc6a7f35b3002c6e3c2b8",
+      "sha256": "c92ca427ec5a69fdcb9da70203c983871a3673a27a90c7e00db52df557260b7c",
+      "bytes": 3012
+    },
+    {
+      "path": "Sources/App/Features/Home/HomeView.swift",
+      "mode": "100644",
+      "git_blob": "de098ee4a562b219821bf67bf5de620cbf4f1bf2",
+      "sha256": "dd836971efb45ad8f991a92541c26437865d2096ca0967bb1528e5774100a4b6",
+      "bytes": 7948
+    },
+    {
+      "path": "Sources/App/Features/Home/SolarArc.swift",
+      "mode": "100644",
+      "git_blob": "3ef114f9c6390c18b24582e16fd461a2a4678893",
+      "sha256": "284d7f273404f37c26e5d08f53cf04e067671d7236e6081444d6d2def99cc540",
+      "bytes": 792
+    },
+    {
+      "path": "Sources/App/Features/Settings/NotificationSettingsView.swift",
+      "mode": "100644",
+      "git_blob": "7da16ee121b3477facd5db862200c5c03c6c55f0",
+      "sha256": "8587d2bb1a1edc33e7778558b694a4a9dd4153e92bb4ce0c55cd216062f48fb2",
+      "bytes": 5703
+    },
+    {
+      "path": "Sources/App/Services/HebcalService.swift",
+      "mode": "100644",
+      "git_blob": "f818f6b4fc26b0cdd3009e154e54a5488033565b",
+      "sha256": "0e7ba966fa4b87b65037d995a1ea5d2a81f7f465f065ca8878732af9fb42bf26",
+      "bytes": 3902
+    },
+    {
+      "path": "Sources/App/Services/LiveActivityManager.swift",
+      "mode": "100644",
+      "git_blob": "4016fdfa23c3040a49a7a9f07542dc9b9c38f064",
+      "sha256": "ae5fd8329bee62bbda580d9d2491786f8e13ea36f45350da1c8680ec385966a0",
+      "bytes": 719
+    },
+    {
+      "path": "Sources/App/Services/LocationService.swift",
+      "mode": "100644",
+      "git_blob": "653c26c13eb43833713d48ee35b85f5f06195bb3",
+      "sha256": "57ab252753327c93ce5994eebe16f1c797f0452eb6a4f34ae0e9ca14287261a3",
+      "bytes": 2496
+    },
+    {
+      "path": "Sources/App/Services/NotificationScheduler.swift",
+      "mode": "100644",
+      "git_blob": "a3f6ce0d1e0847c24c0e113537b0ce9d76a6b1e9",
+      "sha256": "d58a62873ecf132d190d4e6f0689775d94b2d2fc6ee23f0c7e23ca78a2fda26a",
+      "bytes": 4558
+    },
+    {
+      "path": "Sources/App/ZmanimApp.swift",
+      "mode": "100644",
+      "git_blob": "d2a642b0afdc7c0b0fe4388526c6a2849dd53b3d",
+      "sha256": "83bd089dc27db9d60841c6efe288e6fd76b16ac6f7fe4c3da3261c3cf19a31dd",
+      "bytes": 490
+    },
+    {
+      "path": "Sources/NotificationContent/MainInterface.storyboard",
+      "mode": "100644",
+      "git_blob": "651877282dd6536d7e5af77d25846ac70f5237cc",
+      "sha256": "6c83b36b55022d199ccfe556f589daa7daa13f4a38e187ce9d232e6d4c3d819b",
+      "bytes": 1572
+    },
+    {
+      "path": "Sources/NotificationContent/NotificationViewController.swift",
+      "mode": "100644",
+      "git_blob": "8f4bd68bf01aac84ae3e8365f0287ffeeaa1cd4e",
+      "sha256": "a47413b2da69acb5588bdf85b9df0fd666645901ffab972decbb24341b03465a",
+      "bytes": 7519
+    },
+    {
+      "path": "Sources/Shared/ActivityModels.swift",
+      "mode": "100644",
+      "git_blob": "f2b9fb748a967b7d6e875b7dafa27c7aad514fb2",
+      "sha256": "32d8b154424c89f24973947c50bccfd72ff24bfa9e2e14bb1e86511714685bad",
+      "bytes": 209
+    },
+    {
+      "path": "Sources/Shared/AppGroupStore.swift",
+      "mode": "100644",
+      "git_blob": "b3b6abd48591498ff02d3878bcc14019ae1c699c",
+      "sha256": "fd4fdabf2dd40a64c25cb441440c8a20a8ed914142ce8ec752390bd25aecc393",
+      "bytes": 954
+    },
+    {
+      "path": "Sources/Shared/AppIntents.swift",
+      "mode": "100644",
+      "git_blob": "8f791680519aa2d7a015f7a56b94d2ad16512a6d",
+      "sha256": "bb4fad7775d3a959bb1038ebce46dfb7ca39b5824e5a0daf63112fa01e5a5d0a",
+      "bytes": 528
+    },
+    {
+      "path": "Sources/Shared/DesignSystem.swift",
+      "mode": "100644",
+      "git_blob": "f42d3c05ebed171665976e0699a4eafc138e0caa",
+      "sha256": "9fce6248fdcfc4262fe8d50eca19e00cabc4cda0352b443ef45a57f80601e634",
+      "bytes": 780
+    },
+    {
+      "path": "Sources/Shared/Models.swift",
+      "mode": "100644",
+      "git_blob": "519faa0b9c862074dd95dd916dafbdb30ca3ce82",
+      "sha256": "5673e529862f45748ca06badb052209a1cc199eb53ab0b7640aa64c6c2ea5314",
+      "bytes": 2818
+    },
+    {
+      "path": "Sources/Widgets/ZmanimWidgets.swift",
+      "mode": "100644",
+      "git_blob": "3effb511522e790d0848e5490e8cce61b932188b",
+      "sha256": "c67ebbde0675f90a0b0a63ed3643f1951a9ef7ddee799fe681b24042f4c7d1d9",
+      "bytes": 14281
+    },
+    {
+      "path": "Supporting/Zmanim.entitlements",
+      "mode": "100644",
+      "git_blob": "d5ee5d13b30c88435ac768a77fcdeea18b3e82e1",
+      "sha256": "38e697cc274ff0b43e1d3803a2920cdb75835c045cb9c1e50a07db3fdf5e6dda",
+      "bytes": 191
+    },
+    {
+      "path": "Supporting/ZmanimWidgets.entitlements",
+      "mode": "100644",
+      "git_blob": "d5ee5d13b30c88435ac768a77fcdeea18b3e82e1",
+      "sha256": "38e697cc274ff0b43e1d3803a2920cdb75835c045cb9c1e50a07db3fdf5e6dda",
+      "bytes": 191
+    },
+    {
+      "path": "project.yml",
+      "mode": "100644",
+      "git_blob": "531faf84d0d54d4a9e47a912cc55bfc726caaae6",
+      "sha256": "44a5e726c0ac0b36ae1c4fca1d78610e220d7406dfbf1492a32250c0d0d06c1d",
+      "bytes": 2685
+    },
+    {
+      "path": "scripts/validate-project-board.sh",
+      "mode": "100755",
+      "git_blob": "830231a8479d23b1b6cc86c17317d73b11289f81",
+      "sha256": "ed70d2ab365275513cf0b4dbde7567fccc4edd070a2ddaf930431fe0153053fa",
+      "bytes": 500
+    }
+  ],
+  "scope": "all31 tracked files and modes at pinned tree; excludes Git history, refs, unobserved dirty/untracked workspaces",
+  "synthetic_local_baseline_commit": "3223b13a4659dc9ede075b05a3657c0e089fca36",
+  "source": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/zmanim/source",
+  "source_status": ""
+}

@@ -1,0 +1,5 @@
+{
+  "at": "2026-12-02T15:25:51.093468+00:00",
+  "df": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 326764148 110049676    75% 4336553 1100496760    0%   /System/Volumes/Data\n",
+  "scope": "native focused fixtures + two iOS typechecks completed; no runtime/device acceptance"
+}

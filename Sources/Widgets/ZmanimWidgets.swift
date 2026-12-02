@@ -24,6 +24,26 @@ final class WidgetLocationLoader: NSObject, CLLocationManagerDelegate {
         manager.desiredAccuracy = kCLLocationAccuracyKilometer
     }
 
+
+    @MainActor static func load() async -> CLLocation? {
+        let loader = WidgetLocationLoader()
+        return await loader.location()
+    }
+
+    @MainActor static func resolve(city: String) async throws -> (location: CLLocation, city: String, timeZone: TimeZone) {
+        let places = try await CLGeocoder().geocodeAddressString(city, in: nil, preferredLocale: Locale(identifier: "he_IL"))
+        guard let place = places.first, let location = place.location, let zone = place.timeZone else {
+            throw CLError(.geocodeFoundNoResult)
+        }
+        return (location, place.locality ?? place.name ?? city, zone)
+    }
+
+    @MainActor static func describe(_ location: CLLocation) async throws -> (city: String, timeZone: TimeZone) {
+        let places = try await CLGeocoder().reverseGeocodeLocation(location, preferredLocale: Locale(identifier: "he_IL"))
+        guard let place = places.first, let zone = place.timeZone else { throw CLError(.geocodeFoundNoResult) }
+        return (place.locality ?? place.subLocality ?? place.administrativeArea ?? "המיקום הנוכחי", zone)
+    }
+
     func location() async -> CLLocation? {
         guard CLLocationManager.locationServicesEnabled() else { return nil }
         return await withCheckedContinuation { continuation in
@@ -44,57 +64,110 @@ final class WidgetLocationLoader: NSObject, CLLocationManagerDelegate {
 }
 
 struct ZmanProvider: TimelineProvider {
+    var now: () -> Date = Date.init
+    var currentLocation: () async -> CLLocation? = { await WidgetLocationLoader.load() }
+    var resolveFixedCity: (String) async throws -> (location: CLLocation, city: String, timeZone: TimeZone) = {
+        try await WidgetLocationLoader.resolve(city: $0)
+    }
+    var describeLocation: (CLLocation) async throws -> (city: String, timeZone: TimeZone) = {
+        try await WidgetLocationLoader.describe($0)
+    }
+    var fetchItems: (CLLocation, TimeZone) async throws -> [ZmanItem] = {
+        try await WidgetHebcal.fetch(location: $0, timeZone: $1)
+    }
+
     func placeholder(in context: Context) -> ZmanEntry {
-        ZmanEntry(date: .now, snapshot: demoSnapshot, state: nil)
+        ZmanEntry(date: now(), snapshot: demoSnapshot, state: nil)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (ZmanEntry) -> Void) {
-        completion(ZmanEntry(date: .now, snapshot: AppGroupStore.loadSnapshot() ?? demoSnapshot, state: nil))
+        let date = now()
+        let settings = AppGroupStore.loadSettings()
+        if let cached = AppGroupStore.loadSnapshot(),
+           ZmanCachePolicy.matchesSelection(cached, settings: settings),
+           ZmanCachePolicy.hasValidCoordinates(cached), ZmanCachePolicy.isFresh(cached, now: date) {
+            completion(ZmanEntry(date: date, snapshot: cached, state: nil))
+        } else if context.isPreview {
+            completion(ZmanEntry(date: date, snapshot: demoSnapshot, state: nil))
+        } else {
+            completion(ZmanEntry(date: date, snapshot: nil, state: "פתח את האפליקציה לרענון"))
+        }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ZmanEntry>) -> Void) {
         Task {
-            let now = Date()
-
-            if let cached = AppGroupStore.loadSnapshot(), !cached.items.isEmpty {
-                completion(Timeline(entries: [ZmanEntry(date: now, snapshot: cached, state: nil)], policy: .after(now.addingTimeInterval(900))))
+            let requestDate = now()
+            let settings = AppGroupStore.loadSettings()
+            let cached = AppGroupStore.loadSnapshot()
+            if let cached, ZmanCachePolicy.matchesSelection(cached, settings: settings),
+               ZmanCachePolicy.hasValidCoordinates(cached), ZmanCachePolicy.isFresh(cached, now: requestDate) {
+                completion(freshTimeline(cached, date: requestDate))
                 return
             }
 
-            let loader = WidgetLocationLoader()
-            if let location = await loader.location() {
-                let timeZone = TimeZone.current
-                do {
-                    let items = try await WidgetHebcal.fetch(location: location, timeZone: timeZone)
-                    let snapshot = ZmanSnapshot(
-                        cityName: "המיקום הנוכחי",
-                        timeZoneID: timeZone.identifier,
-                        latitude: location.coordinate.latitude,
-                        longitude: location.coordinate.longitude,
-                        updatedAt: now,
-                        items: items
-                    )
-                    AppGroupStore.saveSnapshot(snapshot)
-                    completion(Timeline(entries: [ZmanEntry(date: now, snapshot: snapshot, state: nil)], policy: .after(now.addingTimeInterval(900))))
-                    return
-                } catch { }
-            }
+            do {
+                let location: CLLocation
+                let city: String
+                let zone: TimeZone
+                if let cached, ZmanCachePolicy.matchesSelection(cached, settings: settings),
+                   ZmanCachePolicy.hasValidCoordinates(cached), let cachedZone = TimeZone(identifier: cached.timeZoneID) {
+                    // Refresh the selected city at its original coordinates and
+                    // time zone. A fixed-city cache must never become device-local.
+                    location = CLLocation(latitude: cached.latitude, longitude: cached.longitude)
+                    city = cached.cityName
+                    zone = cachedZone
+                } else if settings.locationMode == .fixed {
+                    let query = settings.fixedCity.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !query.isEmpty else { throw ZmanCachePolicy.RefreshError.noCurrentDayData }
+                    let selected = try await resolveFixedCity(query)
+                    location = selected.location
+                    city = selected.city
+                    zone = selected.timeZone
+                } else {
+                    guard let current = await currentLocation() else { throw ZmanCachePolicy.RefreshError.noCurrentDayData }
+                    let description = try await describeLocation(current)
+                    location = current
+                    city = description.city
+                    zone = description.timeZone
+                }
 
-            completion(Timeline(entries: [ZmanEntry(date: now, snapshot: nil, state: "פתח את האפליקציה לרענון")], policy: .after(now.addingTimeInterval(600))))
+                let items = try await fetchItems(location, zone)
+                let completedAt = now()
+                let today = ZmanCachePolicy.itemsForDay(items, timeZone: zone, now: completedAt)
+                guard !today.isEmpty else { throw ZmanCachePolicy.RefreshError.noCurrentDayData }
+                let snapshot = ZmanSnapshot(cityName: city, timeZoneID: zone.identifier,
+                    latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
+                    updatedAt: completedAt, items: today, locationMode: settings.locationMode,
+                    fixedCity: settings.locationMode == .fixed ? settings.fixedCity : nil)
+                AppGroupStore.saveSnapshot(snapshot)
+                completion(freshTimeline(snapshot, date: completedAt))
+            } catch {
+                // Keep the stored cache untouched. Failure cannot relabel its
+                // old rows/updatedAt as today's successful timeline.
+                let failedAt = now()
+                completion(Timeline(entries: [ZmanEntry(date: failedAt, snapshot: nil,
+                    state: "זמני היום אינם מעודכנים. פתח את האפליקציה לרענון")],
+                    policy: .after(failedAt.addingTimeInterval(600))))
+            }
         }
     }
 
+    private func freshTimeline(_ snapshot: ZmanSnapshot, date: Date) -> Timeline<ZmanEntry> {
+        Timeline(entries: [ZmanEntry(date: date, snapshot: snapshot, state: nil)],
+                 policy: .after(ZmanCachePolicy.nextRefresh(now: date, timeZone: snapshot.timeZone)))
+    }
+
     private var demoSnapshot: ZmanSnapshot {
-        let now = Date()
+        let date = now()
         return ZmanSnapshot(
             cityName: "זמנים",
             timeZoneID: TimeZone.current.identifier,
             latitude: 0,
             longitude: 0,
-            updatedAt: now,
+            updatedAt: date,
             items: [
-                ZmanItem(key: "sunrise", hebrewTitle: "הנץ החמה", englishTitle: "Sunrise", icon: "sunrise.fill", date: now.addingTimeInterval(-7200)),
-                ZmanItem(key: "sunset", hebrewTitle: "שקיעה", englishTitle: "Sunset", icon: "sunset.fill", date: now.addingTimeInterval(7200))
+                ZmanItem(key: "sunrise", hebrewTitle: "הנץ החמה", englishTitle: "Sunrise", icon: "sunrise.fill", date: date.addingTimeInterval(-7200)),
+                ZmanItem(key: "sunset", hebrewTitle: "שקיעה", englishTitle: "Sunset", icon: "sunset.fill", date: date.addingTimeInterval(7200))
             ]
         )
     }

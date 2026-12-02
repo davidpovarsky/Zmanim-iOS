@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-02T15:21:41.416156+00:00",
+  "paths": [
+    {
+      "path": "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/source",
+      "owner": "m1",
+      "mtime": 1796224444.474271
+    },
+    {
+      "path": "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache",
+      "owner": "m1",
+      "mtime": 1796224841.2835042
+    },
+    {
+      "path": "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/evidence",
+      "owner": "m1",
+      "mtime": 1796224850.446624
+    }
+  ]
+}

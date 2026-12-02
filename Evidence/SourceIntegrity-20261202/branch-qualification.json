@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "finding": "ARCH-ZMAN-001",
+  "branches": [
+    {
+      "branch": "main",
+      "ref": "b90c78f795e27b2bafbb2b1e81f251de65e2e1ad",
+      "status": "DEFECT_REPRODUCED_AND_BACKPORT_VERIFIED",
+      "native": "baseline2/fixed34; app+widget typecheck PASS",
+      "publication": "SOURCE05 isolated main backport only"
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "status": "ORIGINAL_DEFECT_ALREADY_ADDRESSED_IN_SOURCE",
+      "app": "Selected-zone calendar-day guard at same-location return and checkDayRollover re-filtering.",
+      "widget": "SnapshotValidator verifies required-day coverage in selected zone; saved-city path verifies identity, coordinates, zone and tomorrow coverage before reuse. Refresh retains fixed-city target.",
+      "runtime_validation": "NOT_RUN_IN_THIS_SCOPE",
+      "mutation": false
+    },
+    {
+      "branch": "fix/runtime-widget-notification-validation",
+      "ref": "57fda967f4ba89628da9c66d7adc9985f61755af",
+      "status": "APP_DEFECT_PRESENT_IN_SOURCE_WIDGET_PARTIALLY_ADDRESSED",
+      "app": "Same-position/nonempty early return still lacks day validation.",
+      "widget": "getTimeline checks updatedAt local day, but stale refresh uses device location and TimeZone.current. getSnapshot still accepts nonempty cached snapshot.",
+      "runtime_validation": "NOT_RUN_IN_THIS_SCOPE",
+      "mutation": false
+    }
+  ],
+  "source_manifest": [
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "Sources/App/AppModel.swift",
+      "git_blob": "994a5661f985612cc9df93888bb97593dcc42cca",
+      "sha256": "3a52d7b4a272d0bb8632fa61fca03aa5049e7628d9343033d4cec0e8ec892a72",
+      "bytes": 32370
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "Sources/Widgets/ZmanimWidgets.swift",
+      "git_blob": "96091e034d43a4f0908ca4c5ab277fd286370e4f",
+      "sha256": "5d79adc619dde4a3649391961b48c74f8b86c73e73478ce0c5fb0a748ae71dbf",
+      "bytes": 25818
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "Sources/Shared/Models.swift",
+      "git_blob": "09eb967af18d03a4b6ae8d9997731ac5a15a75c3",
+      "sha256": "e8c482efa6ab9ce11ed6877b0c8c39b929b32e3af29ff665dd92523f6b76bc23",
+      "bytes": 12872
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "AGENTS.md",
+      "git_blob": "5bd7037949596a7714fcd332ef40015aa8e6a16f",
+      "sha256": "47c0e559511b0c37ca754120abcdda4caf63fc014fdf1f4b4dead3dd59b54575",
+      "bytes": 1368
+    },
+    {
+      "branch": "fix/runtime-widget-notification-validation",
+      "ref": "57fda967f4ba89628da9c66d7adc9985f61755af",
+      "path": "Sources/App/AppModel.swift",
+      "git_blob": "ea26d09c09b4648de00251f3bb8a52a812b978c0",
+      "sha256": "3910c6e5b05aa24a1adbf862d3553a6d16810e9a2eb7192675c1ece616068d0a",
+      "bytes": 8134
+    },
+    {
+      "branch": "fix/runtime-widget-notification-validation",
+      "ref": "57fda967f4ba89628da9c66d7adc9985f61755af",
+      "path": "Sources/Widgets/ZmanimWidgets.swift",
+      "git_blob": "3ab6175807b85b50288d81b946bca92e1118d896",
+      "sha256": "2ea55c94c1e324e170acf344178588addf4a0b75024d25262be24d76d8fedac3",
+      "bytes": 10508
+    },
+    {
+      "branch": "fix/runtime-widget-notification-validation",
+      "ref": "57fda967f4ba89628da9c66d7adc9985f61755af",
+      "path": "Sources/Shared/Models.swift",
+      "git_blob": "519faa0b9c862074dd95dd916dafbdb30ca3ce82",
+      "sha256": "5673e529862f45748ca06badb052209a1cc199eb53ab0b7640aa64c6c2ea5314",
+      "bytes": 2818
+    },
+    {
+      "branch": "fix/runtime-widget-notification-validation",
+      "ref": "57fda967f4ba89628da9c66d7adc9985f61755af",
+      "path": "AGENTS.md",
+      "git_blob": "5bd7037949596a7714fcd332ef40015aa8e6a16f",
+      "sha256": "47c0e559511b0c37ca754120abcdda4caf63fc014fdf1f4b4dead3dd59b54575",
+      "bytes": 1368
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "PROJECT_BOARD.md",
+      "git_blob": "742e5028a5eed91ef80f51d54bed82ee327bf6af",
+      "sha256": "c529efe2a9b65d8196cee6dc267d8de486b9f383e0bb329b03c407010fc13328",
+      "bytes": 14675
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "Sources/Shared/Locations/SnapshotValidator.swift",
+      "git_blob": "cd2d6df371ede8f85c426f31af1f7602ef18b489",
+      "sha256": "168db401e80a90beeeedf3c86d20f15a1aa2f63281f3916f3cbedf5a78d802ba",
+      "bytes": 5194
+    },
+    {
+      "branch": "feature/met-weather-widget-paging-eod",
+      "ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+      "path": "Sources/Shared/Zmanim/ZmanDayResolver.swift",
+      "git_blob": "f1ee92c5d72ebb1883cea914b06de5674932d58c",
+      "sha256": "63a2e1618223d495904d6b665a2ec96d3d1a737d88f742bdde0d5051044685aa",
+      "bytes": 1487
+    }
+  ],
+  "qualification": "No active-product repair, device acceptance, feature branch mutation or full repository preservation is inferred from the main backport."
+}

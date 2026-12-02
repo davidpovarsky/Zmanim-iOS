@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T15:14:14.252920+00:00",
+  "mode": "baseline",
+  "source_sha256": {
+    "Sources/Shared/Models.swift": "5673e529862f45748ca06badb052209a1cc199eb53ab0b7640aa64c6c2ea5314",
+    "Sources/App/AppModel.swift": "c92ca427ec5a69fdcb9da70203c983871a3673a27a90c7e00db52df557260b7c",
+    "Sources/Widgets/ZmanimWidgets.swift": "c67ebbde0675f90a0b0a63ed3643f1951a9ef7ddee799fe681b24042f4c7d1d9",
+    "Tests/SourceIntegrity/Boundaries.swift": "a98e170cd01e14dbca66a86676c1d76ea11c4666fc3303c55488004158af12b5",
+    "Tests/SourceIntegrity/IntegrityTests.swift": "70c896a19abd9aa491455b015af80ef0ff2b5cef91e2a1f8b3bad00f75ae8e26",
+    "Tests/SourceIntegrity/run.py": "2db6860a80ef64dec6d5f0f9626b3c44840b774ae2d263e151ed6901335f8ff6"
+  },
+  "adapter_sha256": "6c792c860140889a386a41d64d3b0fbdc29f7dc894436e115cf68dd7fbf01c74",
+  "adapter_transforms": [
+    "Extract exact ZmanEntry and ZmanProvider declarations",
+    "Drop TimelineProvider conformance only",
+    "Rename Context type only"
+  ],
+  "toolchain": {
+    "command": [
+      "swift",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "stderr": "swift-driver version: 1.168.6 ",
+    "duration_seconds": 0.112
+  },
+  "compiled": true,
+  "checks": [
+    {
+      "name": "app-next-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/baseline/ZmanimSourceIntegrity",
+        "app-next-day"
+      ],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "FAIL: same-location stale day remained cached\n",
+      "duration_seconds": 0.22
+    },
+    {
+      "name": "widget-next-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/baseline/ZmanimSourceIntegrity",
+        "widget-next-day"
+      ],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "FAIL: stale widget snapshot repeatedly returned success\n",
+      "duration_seconds": 0.018
+    }
+  ],
+  "passed": 2,
+  "failed": 0
+}
