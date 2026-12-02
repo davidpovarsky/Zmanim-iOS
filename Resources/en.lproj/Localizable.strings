@@ -132,3 +132,12 @@
 "weather.error.empty_data" = "No weather forecast data received.";
 "weather.error.decoding_failed_format" = "Weather decoding failed: %@";
 
+
+"settings.backup_title" = "Transfer settings";
+"settings.backup_help" = "Use a settings file to move saved cities and reminders between Zmanim installations.";
+"settings.backup_export" = "Export settings";
+"settings.backup_import" = "Import settings";
+"settings.backup_confirm" = "Import Zmanim settings?";
+"settings.backup_confirm_message" = "Adds saved cities, sets the default location, and updates reminder settings from this file.";
+"settings.backup_imported" = "Settings imported.";
+"settings.backup_invalid" = "This file is not a supported Zmanim settings backup.";

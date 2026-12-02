@@ -132,3 +132,12 @@
 "weather.error.empty_data" = "לא התקבלו נתוני תחזית משירות מזג האוויר.";
 "weather.error.decoding_failed_format" = "פענוח נתוני מזג האוויר נכשל: %@";
 
+
+"settings.backup_title" = "העברת הגדרות";
+"settings.backup_help" = "אפשר להעביר ערים שמורות ותזכורות בין התקנות של זמני היום באמצעות קובץ הגדרות.";
+"settings.backup_export" = "ייצוא הגדרות";
+"settings.backup_import" = "ייבוא הגדרות";
+"settings.backup_confirm" = "לייבא את הגדרות זמני היום?";
+"settings.backup_confirm_message" = "הייבוא מוסיף ערים שמורות, קובע את מיקום ברירת המחדל ומעדכן את הגדרות התזכורות מהקובץ.";
+"settings.backup_imported" = "ההגדרות יובאו.";
+"settings.backup_invalid" = "הקובץ אינו קובץ גיבוי נתמך של זמני היום.";

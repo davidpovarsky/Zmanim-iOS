@@ -41,7 +41,8 @@ enum ZmanimBackgroundRefresh {
         let expired = delivered.filter { notification in
             let id = notification.request.identifier
             guard id.hasPrefix("zmanim.") else { return false }
-            if let seconds = notification.request.content.userInfo["zmanTime"] as? NSNumber {
+            if !id.hasPrefix("zmanim.snooze."), !id.hasPrefix("zmanim.test."),
+               let seconds = notification.request.content.userInfo["zmanTime"] as? NSNumber {
                 return Date(timeIntervalSince1970: seconds.doubleValue).addingTimeInterval(120) < now
             }
             return notification.date.addingTimeInterval(120) < now
