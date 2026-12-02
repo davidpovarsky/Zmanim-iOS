@@ -59,6 +59,7 @@ targets:
         UILaunchScreen: {}
         NSLocationWhenInUseUsageDescription: "המיקום משמש לחישוב זמני היום המדויקים באזור שלך."
         NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
         BGTaskSchedulerPermittedIdentifiers: ["$(PRODUCT_BUNDLE_IDENTIFIER).refresh"]
         UIBackgroundModes: [fetch]
         UISupportedInterfaceOrientations:

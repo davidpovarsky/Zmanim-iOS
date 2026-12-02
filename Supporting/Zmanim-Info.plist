@@ -25,6 +25,8 @@
     <string>המיקום משמש לחישוב זמני היום המדויקים באזור שלך.</string>
     <key>NSSupportsLiveActivities</key>
     <true />
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false />
     <key>UISupportedInterfaceOrientations</key>
     <array>
       <string>UIInterfaceOrientationPortrait</string>
