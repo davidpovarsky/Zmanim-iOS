@@ -18,9 +18,27 @@ public struct WidgetDaySelector: Sendable {
         self.dayItems = items
         self.pageSize = max(1, pageSize)
         let count = items.count
-        self.pageCount = count == 0 ? 1 : Int(ceil(Double(count) / Double(pageSize)))
+        self.pageCount = count == 0 ? 1 : 1 + (count - 1) / self.pageSize
         self.sunrise = items.first { $0.key == "sunrise" }?.date
         self.sunset = items.first { $0.key == "sunset" }?.date
+    }
+
+    /// A time is still upcoming at its exact timestamp. Refresh the timeline just after it.
+    static func timelineDates(
+        for items: [ZmanItem],
+        now: Date,
+        nextDayStart: Date?,
+        pageExpiration: Date?
+    ) -> [Date] {
+        var dates = Set(items.lazy.filter { $0.date >= now }.map { $0.date.addingTimeInterval(1) })
+        dates.insert(now)
+        if let nextDayStart, nextDayStart > now {
+            dates.insert(nextDayStart)
+        }
+        if let pageExpiration, pageExpiration > now {
+            dates.insert(pageExpiration)
+        }
+        return dates.sorted()
     }
 
     /// Returns the items belonging to `pageIndex` (0-indexed).

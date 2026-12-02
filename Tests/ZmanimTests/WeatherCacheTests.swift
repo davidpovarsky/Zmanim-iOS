@@ -126,4 +126,37 @@ final class WeatherCacheTests: XCTestCase {
         )
         XCTAssertNotNil(retrieved)
     }
+
+    func testRestartKeepsAuthenticUnexpiredForecastWithoutReusingAnotherRequestsValidator() async {
+        let cacheFile = URL.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: cacheFile) }
+        let now = Date()
+        let hour = WeatherHour(time: now, temperatureCelsius: 23, symbolCode: "clearsky_day", iconKey: "clear-day")
+        let snapshot = WeatherSnapshot(
+            hours: [hour], retrievedAt: now, locationLatitude: 31.778, locationLongitude: 35.235,
+            expiresAt: now.addingTimeInterval(60), lastModified: "Mon, 19 Oct 2026 12:00:00 GMT"
+        )
+        let initial = WeatherCache(cacheFile: cacheFile)
+        await initial.save(snapshot: snapshot, timeZoneID: "Asia/Jerusalem")
+
+        let restarted = WeatherCache(cacheFile: cacheFile)
+        let nearby = await restarted.getCached(
+            latitude: 31.779, longitude: 35.235, timeZoneID: "Asia/Jerusalem", now: now
+        )
+        let exactValidator = await restarted.getLastModified(
+            latitude: 31.778, longitude: 35.235, timeZoneID: "Asia/Jerusalem"
+        )
+        let nearbyValidator = await restarted.getLastModified(
+            latitude: 31.779, longitude: 35.235, timeZoneID: "Asia/Jerusalem"
+        )
+        let expired = await restarted.getCached(
+            latitude: 31.778, longitude: 35.235, timeZoneID: "Asia/Jerusalem", now: now.addingTimeInterval(61)
+        )
+
+        XCTAssertEqual(nearby, snapshot)
+        XCTAssertEqual(exactValidator, snapshot.lastModified)
+        XCTAssertNil(nearbyValidator)
+        XCTAssertNil(expired)
+    }
+
 }

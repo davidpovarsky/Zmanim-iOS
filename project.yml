@@ -13,13 +13,14 @@ settings:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
     DEVELOPMENT_LANGUAGE: he
     ZMANIM_APP_GROUP: group.com.davidpovarsky.zmanim
   configs:
     AppStore:
       DEVELOPMENT_TEAM: NA6HPWARQ2
-      REGISTER_APP_GROUPS: YES
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: Apple Distribution
       ZMANIM_APP_GROUP: group.com.itorah.zmanim
 packages:
   SwiftUISky:
@@ -44,6 +45,7 @@ targets:
       configs:
         AppStore:
           PRODUCT_BUNDLE_IDENTIFIER: com.itorah.zmanim
+          PROVISIONING_PROFILE_SPECIFIER: iTorah Zmanim App Store
     info:
       path: Supporting/Zmanim-Info.plist
       properties:
@@ -96,6 +98,7 @@ targets:
       configs:
         AppStore:
           PRODUCT_BUNDLE_IDENTIFIER: com.itorah.zmanim.widgets
+          PROVISIONING_PROFILE_SPECIFIER: iTorah Zmanim Widgets App Store
     info:
       path: Supporting/ZmanimWidgets-Info.plist
       properties:
@@ -137,6 +140,7 @@ targets:
       configs:
         AppStore:
           PRODUCT_BUNDLE_IDENTIFIER: com.itorah.zmanim.notification-content
+          PROVISIONING_PROFILE_SPECIFIER: iTorah Zmanim Notification Content App Store
     info:
       path: Supporting/ZmanimNotificationContent-Info.plist
       properties:

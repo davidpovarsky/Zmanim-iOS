@@ -488,57 +488,27 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             pageCount: initialPager.pageCount
         )
 
-        var timePoints: [(date: Date, page: Int)] = [(now, effectivePage)]
-
-        // Future entry for 60-second best-effort page reset
-        if effectivePage > 0, let expiresAt = pageState?.expiresAt, expiresAt > now {
-            timePoints.append((expiresAt, 0))
-        }
-
-        // Add entries for upcoming zmanim transitions today
-        let upcomingItems = snapshot.items.filter { $0.date > now }
-        for item in upcomingItems {
-            let pageForTransition: Int
-            if effectivePage > 0, let expiresAt = pageState?.expiresAt, item.date < expiresAt {
-                pageForTransition = effectivePage
-            } else {
-                pageForTransition = 0
-            }
-            timePoints.append((item.date, pageForTransition))
-        }
-
-        // Add midnight rollover entry
-        if let nextMidnight = cal.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0), matchingPolicy: .nextTime) {
-            timePoints.append((nextMidnight, 0))
-        }
-
-        timePoints.sort { $0.date < $1.date }
-
-        // Deduplicate timestamps within 10 seconds
-        var uniquePoints: [(date: Date, page: Int)] = []
-        for pt in timePoints {
-            if let last = uniquePoints.last {
-                if pt.date.timeIntervalSince(last.date) >= 10 {
-                    uniquePoints.append(pt)
-                }
-            } else {
-                uniquePoints.append(pt)
-            }
-        }
-
-        // Compute page count and coherent pager per individual entry date
-        let entries = uniquePoints.map { pt in
-            let entryPager = UpcomingZmanPager(
-                allItems: snapshot.items,
-                referenceDate: pt.date,
-                timeZone: snapshot.timeZone
+        let nextDayStart = cal.dateInterval(of: .day, for: now)?.end
+        let pageExpiration = effectivePage > 0 ? pageState?.expiresAt : nil
+        let dates = WidgetDaySelector.timelineDates(
+            for: snapshot.items, now: now, nextDayStart: nextDayStart, pageExpiration: pageExpiration
+        )
+        let entries = dates.map { date in
+            let entryPager = date == now ? initialPager : UpcomingZmanPager(
+                allItems: snapshot.items, referenceDate: date, timeZone: snapshot.timeZone
             )
-            let safePage = min(pt.page, max(0, entryPager.pageCount - 1))
+            let pageIndex = WidgetPageStateStore.effectivePageIndex(
+                state: pageState,
+                currentDate: date,
+                currentDayKey: WidgetPageStateStore.dayKey(for: date, timeZone: snapshot.timeZone),
+                currentLocationFingerprint: locationKey,
+                pageCount: entryPager.pageCount
+            )
             return ZmanEntry(
-                date: pt.date,
+                date: date,
                 snapshot: snapshot,
                 state: state,
-                pageIndex: safePage,
+                pageIndex: pageIndex,
                 pageCount: entryPager.pageCount,
                 expiresAt: pageState?.expiresAt,
                 isGPS: isGPS,
@@ -547,16 +517,9 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             )
         }
 
-        // Refresh policy: if paged, schedule reload at expiresAt (best effort 60s); otherwise next midnight or max 4h
-        let nextMidnight = cal.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0), matchingPolicy: .nextTime)
-        let defaultRefresh = min(nextMidnight ?? now.addingTimeInterval(14400), now.addingTimeInterval(14400))
-
-        let reloadPolicy: TimelineReloadPolicy
-        if effectivePage > 0, let expiresAt = pageState?.expiresAt, expiresAt > now {
-            reloadPolicy = .after(expiresAt)
-        } else {
-            reloadPolicy = .after(defaultRefresh)
-        }
+        let refreshLimit = now.addingTimeInterval(4 * 60 * 60)
+        let nextRefresh = min(nextDayStart ?? refreshLimit, pageExpiration ?? refreshLimit, refreshLimit)
+        let reloadPolicy = TimelineReloadPolicy.after(nextRefresh)
 
         return Timeline(entries: entries, policy: reloadPolicy)
     }
