@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"[]>
 <plist version="1.0">
   <dict>
+    <key>ZmanimAppGroup</key>
+    <string>$(ZMANIM_APP_GROUP)</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>he</string>
     <key>CFBundleLocalizations</key>
@@ -38,7 +40,7 @@
     </array>
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array>
-      <string>com.davidpovarsky.Zmanim.refresh</string>
+      <string>$(PRODUCT_BUNDLE_IDENTIFIER).refresh</string>
     </array>
     <key>UIBackgroundModes</key>
     <array>

@@ -7,7 +7,8 @@ import OneBusAwayWeatherCore
 
 /// Opportunistic iOS-managed refresh, not a guaranteed periodic scheduler.
 enum ZmanimBackgroundRefresh {
-    static let identifier = "com.davidpovarsky.Zmanim.refresh"
+    static let identifier = (Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])?
+        .first ?? "com.davidpovarsky.Zmanim.refresh"
 
     static func register() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: nil) { task in

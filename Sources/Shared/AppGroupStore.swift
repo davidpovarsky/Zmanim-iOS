@@ -2,7 +2,7 @@ import Foundation
 import os
 
 enum AppGroupStore {
-    static let groupID = "group.com.davidpovarsky.zmanim"
+    static let groupID = ZmanimAppGroup.identifier
     private static let logger = Logger(subsystem: "com.davidpovarsky.Zmanim", category: "AppGroupStore")
 
     private static var defaults: UserDefaults? {

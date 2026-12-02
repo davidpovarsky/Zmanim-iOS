@@ -19,6 +19,8 @@
     <true/>
     <key>NSExtension</key>
     <dict>
+    <key>ZmanimAppGroup</key>
+    <string>$(ZMANIM_APP_GROUP)</string>
         <key>NSExtensionPointIdentifier</key>
         <string>com.apple.widgetkit-extension</string>
     </dict>

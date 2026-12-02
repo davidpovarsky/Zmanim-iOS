@@ -26,6 +26,31 @@ public enum ZmanDayResolver {
         return unique
     }
 
+    /// Describes the date relative to the current civil day at the selected location.
+    static func upcomingDay(
+        for date: Date,
+        relativeTo referenceDate: Date,
+        calendar: Calendar,
+        locale: Locale
+    ) -> (isTomorrow: Bool, label: String?) {
+        if calendar.isDate(date, inSameDayAs: referenceDate) {
+            return (false, nil)
+        }
+
+        if let tomorrow = calendar.dateInterval(of: .day, for: referenceDate)?.end,
+           calendar.isDate(date, inSameDayAs: tomorrow) {
+            let isEnglish = locale.language.languageCode?.identifier == "en"
+            return (true, isEnglish ? "Tomorrow" : "מחר")
+        }
+
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.calendar = calendar
+        formatter.timeZone = calendar.timeZone
+        formatter.dateFormat = "EEEE"
+        return (false, formatter.string(from: date))
+    }
+
     /// Finds the sunrise date for the given day in `timeZone`.
     public static func sunrise(from items: [ZmanItem], date: Date, timeZone: TimeZone) -> Date? {
         itemsForDay(from: items, date: date, timeZone: timeZone).first { $0.key == "sunrise" }?.date

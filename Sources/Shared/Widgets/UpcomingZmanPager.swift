@@ -1,6 +1,6 @@
 import Foundation
 
-/// Item wrapper indicating whether a zman belongs to today or is overflowing to tomorrow/future.
+/// An upcoming zman with a localized label when it falls on a later day.
 public struct UpcomingZmanItem: Identifiable, Sendable, Equatable {
     public let item: ZmanItem
     public let isTomorrow: Bool
@@ -43,41 +43,24 @@ public struct UpcomingZmanPager: Sendable {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
 
-        let isEnglish = (locale.language.languageCode?.identifier ?? (locale.identifier.hasPrefix("en") ? "en" : "he")) == "en"
-        let tomorrowLabel = isEnglish ? "Tomorrow" : "מחר"
-
         let todayItems = ZmanDayResolver.itemsForDay(from: allItems, date: referenceDate, timeZone: timeZone)
         self.sunrise = todayItems.first { $0.key == "sunrise" }?.date
         self.sunset = todayItems.first { $0.key == "sunset" }?.date
 
-        // Filter upcoming items for today (date >= referenceDate)
-        let upcomingToday = todayItems.filter { $0.date >= referenceDate }.sorted { $0.date < $1.date }
-
-        var collected: [UpcomingZmanItem] = []
-        for item in upcomingToday {
-            collected.append(UpcomingZmanItem(item: item, isTomorrow: false, dayLabel: nil))
+        var nearbyItems = todayItems.filter { $0.date >= referenceDate }
+        if let tomorrow = calendar.dateInterval(of: .day, for: referenceDate)?.end {
+            nearbyItems += ZmanDayResolver.itemsForDay(from: allItems, date: tomorrow, timeZone: timeZone)
         }
 
-        // Add tomorrow's zmanim
-        if let tomorrowDate = calendar.date(byAdding: .day, value: 1, to: referenceDate) {
-            let tomorrowItems = ZmanDayResolver.itemsForDay(from: allItems, date: tomorrowDate, timeZone: timeZone).sorted { $0.date < $1.date }
-            for item in tomorrowItems {
-                collected.append(UpcomingZmanItem(item: item, isTomorrow: true, dayLabel: tomorrowLabel))
-            }
+        let upcomingItems = nearbyItems.isEmpty
+            ? allItems.filter { $0.date >= referenceDate }.sorted { $0.date < $1.date }
+            : nearbyItems
+        self.allUpcomingItems = upcomingItems.map { item in
+            let day = ZmanDayResolver.upcomingDay(for: item.date, relativeTo: referenceDate, calendar: calendar, locale: locale)
+            return UpcomingZmanItem(item: item, isTomorrow: day.isTomorrow, dayLabel: day.label)
         }
-
-        // Fallback for multi-day gaps if needed
-        if collected.isEmpty {
-            let futureItems = allItems.filter { $0.date >= referenceDate }.sorted { $0.date < $1.date }
-            for item in futureItems {
-                let isTom = !calendar.isDate(item.date, inSameDayAs: referenceDate)
-                collected.append(UpcomingZmanItem(item: item, isTomorrow: isTom, dayLabel: isTom ? tomorrowLabel : nil))
-            }
-        }
-
-        self.allUpcomingItems = collected
-        let count = collected.count
-        self.pageCount = count == 0 ? 1 : Int(ceil(Double(count) / Double(pageSize)))
+        let count = upcomingItems.count
+        self.pageCount = count == 0 ? 1 : 1 + (count - 1) / self.pageSize
     }
 
     /// Returns the 5 items for `pageIndex` with cyclic wrap-around.

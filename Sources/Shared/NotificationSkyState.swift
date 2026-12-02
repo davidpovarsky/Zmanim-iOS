@@ -17,7 +17,7 @@ public struct NotificationSkyState: Codable, Sendable {
     }
 
     public static func load() -> NotificationSkyState? {
-        guard let data = UserDefaults(suiteName: "group.com.davidpovarsky.zmanim")?.data(forKey: "notificationSkyState"),
+        guard let data = UserDefaults(suiteName: ZmanimAppGroup.identifier)?.data(forKey: "notificationSkyState"),
               let state = try? JSONDecoder().decode(NotificationSkyState.self, from: data),
               Date().timeIntervalSince(state.updatedAt) < 7200 else { return nil }
         return state
@@ -25,6 +25,6 @@ public struct NotificationSkyState: Codable, Sendable {
 
     public func save() {
         guard let data = try? JSONEncoder().encode(self) else { return }
-        UserDefaults(suiteName: "group.com.davidpovarsky.zmanim")?.set(data, forKey: "notificationSkyState")
+        UserDefaults(suiteName: ZmanimAppGroup.identifier)?.set(data, forKey: "notificationSkyState")
     }
 }
