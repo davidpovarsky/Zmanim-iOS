@@ -58,6 +58,7 @@ enum ZmanimBackgroundRefresh {
         let identity = prefs.defaultChoice.identity
         guard var snapshot = LocationSnapshotStore.loadSnapshot(for: identity),
               let zone = snapshot.validTimeZone else { return false }
+        let startingUpdate = snapshot.updatedAt
         let location = CLLocation(latitude: snapshot.latitude, longitude: snapshot.longitude)
         do {
             async let zmanim = HebcalService.fetchDays(location: location, timeZone: zone, count: 8)
@@ -67,16 +68,23 @@ enum ZmanimBackgroundRefresh {
             async let weather = METNorwayWeatherClient.shared.fetchForecast(
                 latitude: snapshot.latitude, longitude: snapshot.longitude, timeZone: zone)
             let items = try await zmanim
-            let calendarEvents = try await events
+            if let calendarEvents = try? await events {
+                snapshot.calendarEvents = calendarEvents
+            }
+            guard !Task.isCancelled,
+                  LocationSnapshotStore.loadSnapshot(for: identity)?.updatedAt == startingUpdate else { return false }
+
             snapshot.items = items
-            snapshot.calendarEvents = calendarEvents
             snapshot.updatedAt = Date()
             guard LocationSnapshotStore.saveSnapshot(snapshot, for: identity) else { return false }
-            _ = AppGroupStore.saveSnapshot(snapshot)
             WidgetCenter.shared.reloadAllTimelines()
+            guard LocationPreferencesStore.loadPreferences().defaultChoice.identity == identity else { return true }
+            _ = AppGroupStore.saveSnapshot(snapshot)
             await NotificationScheduler.rescheduleIfAuthorized(
                 settings: AppGroupStore.loadSettings(), items: items, timeZone: zone)
             if let forecast = try? await weather,
+               !Task.isCancelled,
+               LocationPreferencesStore.loadPreferences().defaultChoice.identity == identity,
                let hour = forecast.hours.min(by: {
                    abs($0.time.timeIntervalSinceNow) < abs($1.time.timeIntervalSinceNow)
                }) {
