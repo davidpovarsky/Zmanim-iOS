@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "title": "Zmanim main calendar-day cache backport",
+  "finding": "ARCH-ZMAN-001",
+  "scope": "VERIFIED_MAIN_BACKPORT_ONLY",
+  "owner": "SOURCE-05",
+  "conversation_id": "conv-f798ad9722874d4bb242a6a119c5eb8a",
+  "repository": "davidpovarsky/Zmanim-iOS",
+  "branch": "source-integrity/zmanim-f798ad97",
+  "github_base": "b90c78f795e27b2bafbb2b1e81f251de65e2e1ad",
+  "base_tree": "eecb047981ff1a4af88764fab09e20a9a0fa465d",
+  "synthetic_local_baseline": "3223b13a4659dc9ede075b05a3657c0e089fca36",
+  "preservation": {
+    "status": "PASS",
+    "scope": "all31 tracked files and modes at pinned tree; excludes Git history, refs, unobserved dirty/untracked workspaces",
+    "file_count": 31,
+    "archive_sha256": "710b29e07047b94525ebabe72e2490a53bfcb0e95ddaacbe528152e5ac64571a",
+    "receipt_sha256": "d9f2b4d8ffa72f9f479b66f47def276650f4a669a42fa1af23f19d61059dc061",
+    "receipt": "raw/preservation/restore-receipt.json"
+  },
+  "changes": [
+    "Shared selected-zone Gregorian calendar-day policy at app and widget cache boundaries.",
+    "Optional Codable selection provenance; legacy snapshots decode but ambiguous targets are re-resolved.",
+    "App load clock injection, day-expired refresh, success-only current-day publication, explicit errors and stale visible-row removal.",
+    "Widget fixed-city identity and coordinate preservation; changed/legacy selection resolution; snapshot/live preview separation; no false fresh result after fetch failure or midnight crossing."
+  ],
+  "source_sha256": {
+    "Sources/Shared/Models.swift": "fd2a29a46b22a525a46248f00494bfd7086bfe9bcb085ef2005a60bfb2ca6db7",
+    "Sources/App/AppModel.swift": "ab002d55052c28de76e58179cafce994ee790fdf158b3966f7161e5f60d858df",
+    "Sources/Widgets/ZmanimWidgets.swift": "a3d78b34a23d3e54ab6a68d5507d6551202c677ceef2e3f8f5a5930074d71192",
+    "Tests/SourceIntegrity/Boundaries.swift": "5185e7a8f8f57e2af5a087454cb7d5977bad725fd6f505bb6b288fa98c1bf714",
+    "Tests/SourceIntegrity/IntegrityTests.swift": "a4f39584815b4e0f2af1c0b656c3defaf2a399aeb3ab59f505efe38b11eea530",
+    "Tests/SourceIntegrity/run.py": "12edc98ea66987d154719ce192d845106371ad90a72498f94e3162778fefef60",
+    "Sources/Shared/ZmanCachePolicy.swift": "8a45853b2c3ddc47a04ece146cb3a197e6b4e12403b56c851bf786ae3704ab0b"
+  },
+  "validation": {
+    "baseline_defect_reproductions": 2,
+    "focused_native_passed": 34,
+    "focused_native_failed": 0,
+    "app_ios_typecheck": true,
+    "widget_ios_typecheck": true,
+    "deployment": "actual project iOS17 minimum using SDK27",
+    "diagnostic_note": "App typecheck emitted actor-conformance warning in unchanged LocationService.swift under Swift5 mode; widget typecheck had no diagnostics.",
+    "native_scope": "AppModel compiled verbatim; actual ZmanProvider/ZmanEntry declarations extracted with conformance/Context type adaptation only; deterministic fake service/storage/notification boundaries.",
+    "device_or_product_gate": "UNCHANGED_NOT_ACCEPTED"
+  },
+  "branch_qualification": {
+    "matrix": "branch-qualification.json",
+    "feature_ref": "83c883ba455fd1ede7d754b2f716cda1872faccb",
+    "feature_status": "Original defect already addressed in inspected source; runtime/device acceptance not established by this backport.",
+    "historical_fix_ref": "57fda967f4ba89628da9c66d7adc9985f61755af",
+    "historical_status": "App defect remains; widget has a partial day check; no mutation authorized/performed here."
+  },
+  "evidence": [
+    {
+      "path": "raw/evidence/baseline/result.json",
+      "sha256": "9bc2d8bf2f6eb03030f6b7a5e6e3a1d95e0dfd70f321eb667bb3676052bc45b5"
+    },
+    {
+      "path": "raw/evidence/baseline/compile.json",
+      "sha256": "f22fdb0ed1a09ae1a14c9a10bfba6e4477032af3515d2eec85f209f7cec4661c"
+    },
+    {
+      "path": "raw/evidence/fixed/result.json",
+      "sha256": "801783972e9b6c7b9aacd559bb6111136ca2dd294797313dc4e66c6f153bfc8c"
+    },
+    {
+      "path": "raw/evidence/fixed/compile.json",
+      "sha256": "566e9a7763f9da6069023f067c04661d40118c7a2959224b98556abce2716382"
+    },
+    {
+      "path": "raw/evidence/layout.json",
+      "sha256": "6fb5209c35bcefc81a8ffd2f4882ccf71187dd680fdcef018d189f3944d00056"
+    },
+    {
+      "path": "raw/evidence/ios-typecheck.json",
+      "sha256": "879b4b7ee943e57a4f3a6c1eea8c363d542068e11c33c50049679710b84fe8da"
+    },
+    {
+      "path": "raw/evidence/completion-capacity.json",
+      "sha256": "2aebacada5f0b6b7b6c9bbcc49de3d629c262b9783e5afeb969c36b05549f0cf"
+    }
+  ],
+  "publication": {
+    "owner": "PRO-01 parent",
+    "target": "main",
+    "status": "LOCAL_COMMIT_AND_PARENT_VERIFIED_DRAFT_PR_HANDOFF",
+    "no_merge_or_release": true
+  },
+  "limits": [
+    "Tracked-file snapshot excludes Git history, refs, unknown dirty workspaces and non-source artifacts.",
+    "No app launch, widget-daemon run, live location, network request, notification delivery, signing, simulator or physical device test.",
+    "Native provider extraction does not execute ActivityKit/SwiftUI UI; full unadapted target source sets were separately typechecked.",
+    "The existing feature branch uses a richer multi-day/location architecture; this backport must not replace or be force-applied over it."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "5",
+    "-parse-as-library",
+    "-g",
+    "-Onone",
+    "-module-cache-path",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/modules",
+    "-D",
+    "FIXED",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/source/Sources/Shared/Models.swift",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/source/Sources/App/AppModel.swift",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/source/Tests/SourceIntegrity/Boundaries.swift",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/source/Tests/SourceIntegrity/IntegrityTests.swift",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/source/Sources/Shared/ZmanCachePolicy.swift",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ProviderAdapter.swift",
+    "-o",
+    "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "duration_seconds": 5.783
+}

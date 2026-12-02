@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "at": "2026-12-02T15:20:14.937018+00:00",
+  "mode": "fixed",
+  "source_sha256": {
+    "Sources/Shared/Models.swift": "fd2a29a46b22a525a46248f00494bfd7086bfe9bcb085ef2005a60bfb2ca6db7",
+    "Sources/App/AppModel.swift": "ab002d55052c28de76e58179cafce994ee790fdf158b3966f7161e5f60d858df",
+    "Sources/Widgets/ZmanimWidgets.swift": "a3d78b34a23d3e54ab6a68d5507d6551202c677ceef2e3f8f5a5930074d71192",
+    "Tests/SourceIntegrity/Boundaries.swift": "5185e7a8f8f57e2af5a087454cb7d5977bad725fd6f505bb6b288fa98c1bf714",
+    "Tests/SourceIntegrity/IntegrityTests.swift": "a4f39584815b4e0f2af1c0b656c3defaf2a399aeb3ab59f505efe38b11eea530",
+    "Tests/SourceIntegrity/run.py": "12edc98ea66987d154719ce192d845106371ad90a72498f94e3162778fefef60",
+    "Sources/Shared/ZmanCachePolicy.swift": "8a45853b2c3ddc47a04ece146cb3a197e6b4e12403b56c851bf786ae3704ab0b"
+  },
+  "adapter_sha256": "5acd8e571c55b901d07b7ee2fa475d58e81ea0c2c8f72f63591c6c6008d2f6d3",
+  "adapter_transforms": [
+    "Extract exact ZmanEntry and ZmanProvider declarations",
+    "Drop TimelineProvider conformance only",
+    "Rename Context type only"
+  ],
+  "toolchain": {
+    "command": [
+      "swift",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "stderr": "swift-driver version: 1.168.6 ",
+    "duration_seconds": 0.124
+  },
+  "compiled": true,
+  "checks": [
+    {
+      "name": "app-next-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-next-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-next-day\n",
+      "stderr": "",
+      "duration_seconds": 0.225
+    },
+    {
+      "name": "app-same-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-same-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-same-day\n",
+      "stderr": "",
+      "duration_seconds": 0.018
+    },
+    {
+      "name": "app-selected-midnight",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-selected-midnight"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-selected-midnight\n",
+      "stderr": "",
+      "duration_seconds": 0.014
+    },
+    {
+      "name": "app-device-midnight",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-device-midnight"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-device-midnight\n",
+      "stderr": "",
+      "duration_seconds": 0.011
+    },
+    {
+      "name": "app-dst-short-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-dst-short-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-dst-short-day\n",
+      "stderr": "",
+      "duration_seconds": 0.01
+    },
+    {
+      "name": "app-dst-long-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-dst-long-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-dst-long-day\n",
+      "stderr": "",
+      "duration_seconds": 0.009
+    },
+    {
+      "name": "app-empty-cache",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-empty-cache"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-empty-cache\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "app-fetch-failure",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-fetch-failure"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-fetch-failure\n",
+      "stderr": "",
+      "duration_seconds": 0.012
+    },
+    {
+      "name": "app-empty-response",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-empty-response"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-empty-response\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "app-midnight-during-fetch",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-midnight-during-fetch"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-midnight-during-fetch\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "app-fixed-city",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-fixed-city"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-fixed-city\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "app-fixed-resolve-failure",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "app-fixed-resolve-failure"
+      ],
+      "returncode": 0,
+      "stdout": "PASS app-fixed-resolve-failure\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-next-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-next-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-next-day\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-same-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-same-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-same-day\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-selected-midnight",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-selected-midnight"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-selected-midnight\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-device-midnight",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-device-midnight"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-device-midnight\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-dst-short-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-dst-short-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-dst-short-day\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-dst-long-day",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-dst-long-day"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-dst-long-day\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-fixed-preserved",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-fixed-preserved"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-fixed-preserved\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-fixed-changed",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-fixed-changed"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-fixed-changed\n",
+      "stderr": "",
+      "duration_seconds": 0.007
+    },
+    {
+      "name": "widget-legacy-fixed",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-legacy-fixed"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-legacy-fixed\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-fixed-resolve-failure",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-fixed-resolve-failure"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-fixed-resolve-failure\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-fixed-empty-query",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-fixed-empty-query"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-fixed-empty-query\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-fetch-failure-retry",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-fetch-failure-retry"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-fetch-failure-retry\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-empty-response",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-empty-response"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-empty-response\n",
+      "stderr": "",
+      "duration_seconds": 0.007
+    },
+    {
+      "name": "widget-stale-response",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-stale-response"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-stale-response\n",
+      "stderr": "",
+      "duration_seconds": 0.007
+    },
+    {
+      "name": "widget-mixed-response",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-mixed-response"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-mixed-response\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-midnight-during-fetch",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-midnight-during-fetch"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-midnight-during-fetch\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-new-current-zone",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-new-current-zone"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-new-current-zone\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-invalid-zone",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-invalid-zone"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-invalid-zone\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-empty-cache",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-empty-cache"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-empty-cache\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "widget-stale-preview",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-stale-preview"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-stale-preview\n",
+      "stderr": "",
+      "duration_seconds": 0.007
+    },
+    {
+      "name": "widget-location-unavailable",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "widget-location-unavailable"
+      ],
+      "returncode": 0,
+      "stdout": "PASS widget-location-unavailable\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    },
+    {
+      "name": "refresh-midnight-deadline",
+      "passed": true,
+      "command": [
+        "/Users/m1/builds/zmanim-b90c78f-source05-f798ad97/build-cache/fixed/ZmanimSourceIntegrity",
+        "refresh-midnight-deadline"
+      ],
+      "returncode": 0,
+      "stdout": "PASS refresh-midnight-deadline\n",
+      "stderr": "",
+      "duration_seconds": 0.008
+    }
+  ],
+  "passed": 34,
+  "failed": 0
+}

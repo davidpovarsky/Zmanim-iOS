@@ -32,4 +32,4 @@ struct UserSettings: Codable, Hashable {
         .init(zmanKey:"sunset",title:"שקיעה"), .init(zmanKey:"tzeit7083deg",title:"צאת הכוכבים"), .init(zmanKey:"tzeitRT",title:"צאת הכוכבים (רבנו תם)"), .init(zmanKey:"candleLighting",title:"כניסת שבת")]
 }
 
-struct ZmanSnapshot: Codable, Hashable { var cityName:String; var timeZoneID:String; var latitude:Double; var longitude:Double; var updatedAt:Date; var items:[ZmanItem]; var timeZone:TimeZone { TimeZone(identifier:timeZoneID) ?? .current } }
+struct ZmanSnapshot: Codable, Hashable { var cityName:String; var timeZoneID:String; var latitude:Double; var longitude:Double; var updatedAt:Date; var items:[ZmanItem]; var locationMode:LocationMode? = nil; var fixedCity:String? = nil; var timeZone:TimeZone { TimeZone(identifier:timeZoneID) ?? .current } }

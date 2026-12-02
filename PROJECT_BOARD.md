@@ -22,6 +22,9 @@ Things worth testing or researching before deciding whether to implement them.
 
 ## Open Questions
 
+- The active feature branch and main have materially different location/cache architectures. Check exact branch provenance before interpreting product acceptance or applying backports; see `Evidence/SourceIntegrity-20261202/branch-qualification.json`.
+- iOS SDK 27 typechecking in Swift 5 mode warns about the unchanged `LocationService` main-actor conformance to `CLLocationManagerDelegate`. Review that boundary before enabling Swift 6 language mode.
+
 Important unresolved questions or uncertainties.
 
 ## Planned / Todo
@@ -33,6 +36,8 @@ Use Markdown checkboxes where useful:
 - [ ] Example item
 
 ## Done
+
+- [x] Prepared a main-branch calendar-day cache backport for `ARCH-ZMAN-001` on 2026-12-02: selected-zone expiry, fixed-city provenance, explicit stale failure, 34 focused native checks and app/widget iOS typechecks. This is an isolated main backport; the current feature branch already has day/location protection, and device acceptance remains separate. See `Evidence/SourceIntegrity-20261202/README.md`.
 
 Completed items that are still useful to retain because they document an important decision, discovery, or implementation.
 
