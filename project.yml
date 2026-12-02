@@ -51,6 +51,8 @@ targets:
       path: Supporting/Zmanim-Info.plist
       properties:
         ZmanimAppGroup: $(ZMANIM_APP_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations:
           - he
@@ -105,6 +107,8 @@ targets:
       path: Supporting/ZmanimWidgets-Info.plist
       properties:
         ZmanimAppGroup: $(ZMANIM_APP_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations:
           - he
@@ -147,6 +151,8 @@ targets:
       path: Supporting/ZmanimNotificationContent-Info.plist
       properties:
         ZmanimAppGroup: $(ZMANIM_APP_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations:
           - he
