@@ -141,3 +141,22 @@
 "settings.backup_confirm_message" = "הייבוא מוסיף ערים שמורות, קובע את מיקום ברירת המחדל ומעדכן את הגדרות התזכורות מהקובץ.";
 "settings.backup_imported" = "ההגדרות יובאו.";
 "settings.backup_invalid" = "הקובץ אינו קובץ גיבוי נתמך של זמני היום.";
+
+/* Next zman system actions */
+"live_activity.start" = "הפעלת פעילות חיה";
+"live_activity.end" = "סיום פעילות חיה";
+"live_activity.alert_title" = "פעילות חיה";
+"live_activity.unavailable" = "יש לאפשר פעילויות חיות עבור זמנים בהגדרות.";
+"live_activity.expired" = "הזמן הזה כבר עבר. אפשר לנסות שוב כשהזמן הבא מוצג.";
+"live_activity.failed" = "לא ניתן להפעיל את הפעילות החיה.";
+"widget.intent.reminder_identifier" = "מזהה תזכורת";
+"widget.intent.reminder_title" = "כותרת התזכורת";
+"widget.intent.reminder_body" = "תוכן התזכורת";
+"widget.intent.reminder_date" = "מועד התזכורת";
+"widget.intent.reminder_enabled" = "תזמון תזכורת";
+"widget.reminder.add" = "הגדרת תזכורת לזמן הזה";
+"widget.reminder.remove" = "ביטול התזכורת לזמן הזה";
+"widget.reminder.expired" = "הזמן הזה כבר עבר.";
+"widget.reminder.permission" = "כדי להגדיר תזכורת, יש לאפשר התראות עבור זמנים בהגדרות.";
+"widget.reminder.failed" = "לא ניתן לתזמן את התזכורת.";
+"live_activity.dismiss" = "אישור";

@@ -6,44 +6,108 @@ public struct NextZmanCard: View {
     public let errorMessage: String?
     public let timeZone: TimeZone
     public let now: Date
+    public let cityName: String?
+
+    @State private var isLiveActivityRunning = false
+    @State private var isEndingLiveActivity = false
+    @State private var liveActivityError: LocalizedStringKey?
 
     public init(
         result: NextZmanResult?,
         isLoading: Bool,
         errorMessage: String?,
         timeZone: TimeZone,
-        now: Date = Date()
+        now: Date = Date(),
+        cityName: String? = nil
     ) {
         self.result = result
         self.isLoading = isLoading
         self.errorMessage = errorMessage
         self.timeZone = timeZone
         self.now = now
+        self.cityName = cityName
     }
 
     public var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            nextZmanContent
+            if isLiveActivityRunning || (result != nil && cityName != nil) {
+                liveActivityButton
+            }
+        }
+        .padding(18)
+        .zmanCard()
+        .task(id: now) {
+            await LiveActivityManager.endExpired(at: now)
+            isLiveActivityRunning = LiveActivityManager.isTracking
+        }
+        .alert(
+            Text("live_activity.alert_title"),
+            isPresented: Binding(
+                get: { liveActivityError != nil },
+                set: { if !$0 { liveActivityError = nil } }
+            ),
+            presenting: liveActivityError
+        ) { _ in
+            Button("live_activity.dismiss", role: .cancel) {}
+        } message: { message in
+            Text(message)
+        }
+    }
+
+    @ViewBuilder
+    private var nextZmanContent: some View {
         if let result {
             let item = result.item
             ViewThatFits(in: .horizontal) {
                 wideCard(item: item, dayLabel: result.dayLabel)
                 compactCard(item: item, dayLabel: result.dayLabel)
             }
-            .padding(18)
-            .zmanCard()
         } else if isLoading {
             HStack {
                 Spacer()
                 ProgressView()
-                    .padding(20)
+                    .padding(2)
                 Spacer()
             }
-            .zmanCard()
         } else {
             Text(errorMessage ?? NSLocalizedString("no_zmanim_data", comment: ""))
                 .frame(maxWidth: .infinity)
-                .padding(22)
-                .zmanCard()
+                .padding(4)
         }
+    }
+
+    private var liveActivityButton: some View {
+        Button {
+            if isLiveActivityRunning {
+                isEndingLiveActivity = true
+                Task {
+                    await LiveActivityManager.endAll()
+                    isLiveActivityRunning = LiveActivityManager.isTracking
+                    isEndingLiveActivity = false
+                }
+            } else if let item = result?.item, let cityName {
+                do {
+                    try LiveActivityManager.start(for: item, cityName: cityName)
+                    isLiveActivityRunning = LiveActivityManager.isTracking
+                } catch LiveActivityManager.ActivityError.unavailable {
+                    liveActivityError = "live_activity.unavailable"
+                } catch LiveActivityManager.ActivityError.expired {
+                    liveActivityError = "live_activity.expired"
+                } catch {
+                    liveActivityError = "live_activity.failed"
+                }
+            }
+        } label: {
+            Label {
+                Text(LocalizedStringKey(isLiveActivityRunning ? "live_activity.end" : "live_activity.start"))
+            } icon: {
+                Image(systemName: isLiveActivityRunning ? "stop.circle" : "timer")
+            }
+            .font(.subheadline)
+        }
+        .buttonStyle(.borderless)
+        .disabled(isEndingLiveActivity)
     }
 
     private func wideCard(item: ZmanItem, dayLabel: String?) -> some View {

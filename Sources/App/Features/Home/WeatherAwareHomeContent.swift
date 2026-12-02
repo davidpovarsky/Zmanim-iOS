@@ -80,7 +80,8 @@ public struct WeatherAwareHomeContent: View {
                     isLoading: model.isLoading,
                     errorMessage: model.errorMessage,
                     timeZone: model.timeZone,
-                    now: timelineDate
+                    now: timelineDate,
+                    cityName: model.cityName
                 )
 
                 SpecialDayTimesCard(events: model.calendarEvents, date: timelineDate, timeZone: model.timeZone)

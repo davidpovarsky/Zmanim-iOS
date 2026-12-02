@@ -206,7 +206,7 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             let cached = LocationSnapshotStore.loadSnapshot(for: identity)
 
             if let cached, validCitySnapshot(cached, for: city, at: now) {
-                return makeTimeline(
+                return await makeTimeline(
                     snapshot: cached,
                     now: now,
                     state: nil,
@@ -220,7 +220,7 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             // The city is carried by the AppIntent itself. Fetch even if the
             // App Group is unavailable; never substitute another city or GPS.
             if let fresh = await fetchCitySnapshot(for: city, now: now) {
-                return makeTimeline(
+                return await makeTimeline(
                     snapshot: fresh,
                     now: now,
                     state: nil,
@@ -234,7 +234,7 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             // Show old times only when they belong to this exact city.
             if let cached, structurallyValidCitySnapshot(cached, for: city) {
                 let note = formatStaleNote(for: cached)
-                return makeTimeline(
+                return await makeTimeline(
                     snapshot: cached,
                     now: now,
                     state: note,
@@ -260,7 +260,7 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             let cached = LocationSnapshotStore.loadSnapshot(for: identity)
 
             if let cached, SnapshotValidator.isFresh(snapshot: cached, for: identity, now: now) {
-                return makeTimeline(
+                return await makeTimeline(
                     snapshot: cached,
                     now: now,
                     state: nil,
@@ -320,7 +320,7 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
                                 sourceIdentity: identity
                             )
                             _ = LocationSnapshotStore.saveSnapshot(snapshot, for: identity)
-                            return makeTimeline(
+                            return await makeTimeline(
                                 snapshot: snapshot,
                                 now: now,
                                 state: nil,
@@ -341,7 +341,7 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
             // Stale cache fallback for GPS
             if let cached, !cached.items.isEmpty, cached.validTimeZone != nil {
                 let note = formatStaleNote(for: cached)
-                return makeTimeline(
+                return await makeTimeline(
                     snapshot: cached,
                     now: now,
                     state: note,
@@ -469,7 +469,8 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
         isGPS: Bool,
         locationKey: String,
         customCityName: String?
-    ) -> Timeline<ZmanEntry> {
+    ) async -> Timeline<ZmanEntry> {
+        let pendingQuickReminderIDs = await ToggleQuickReminderIntent.pendingIdentifiers()
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = snapshot.timeZone
 
@@ -513,7 +514,8 @@ struct ConfigurableZmanProvider: AppIntentTimelineProvider {
                 expiresAt: pageState?.expiresAt,
                 isGPS: isGPS,
                 locationKey: locationKey,
-                customCityName: customCityName
+                customCityName: customCityName,
+                pendingQuickReminderIDs: pendingQuickReminderIDs
             )
         }
 
@@ -543,13 +545,18 @@ struct ZmanimWidget: Widget {
 }
 
 struct ZmanimLiveActivityWidget: Widget {
+    private func countdown(to targetDate: Date) -> some View {
+        Text(timerInterval: min(.now, targetDate)...targetDate, countsDown: true)
+            .monospacedDigit()
+    }
+
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: ZmanimActivityAttributes.self) { context in
             HStack {
                 Image(systemName: context.state.icon).foregroundStyle(.orange)
                 VStack(alignment: .leading) {
                     Text(context.state.title).bold()
-                    Text(timerInterval: Date()...context.state.targetDate, countsDown: true).monospacedDigit()
+                    countdown(to: context.state.targetDate)
                 }
                 Spacer()
                 Text(context.attributes.cityName).font(.caption).foregroundStyle(.secondary)
@@ -561,12 +568,12 @@ struct ZmanimLiveActivityWidget: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { Image(systemName: context.state.icon).foregroundStyle(.orange) }
                 DynamicIslandExpandedRegion(.center) { Text(context.state.title).bold() }
-                DynamicIslandExpandedRegion(.trailing) { Text(timerInterval: Date()...context.state.targetDate, countsDown: true).monospacedDigit() }
+                DynamicIslandExpandedRegion(.trailing) { countdown(to: context.state.targetDate) }
                 DynamicIslandExpandedRegion(.bottom) { Text(context.attributes.cityName).font(.caption) }
             } compactLeading: {
                 Image(systemName: context.state.icon)
             } compactTrailing: {
-                Text(timerInterval: Date()...context.state.targetDate, countsDown: true).monospacedDigit().frame(width: 48)
+                countdown(to: context.state.targetDate).frame(width: 48)
             } minimal: {
                 Image(systemName: "sun.max.fill")
             }

@@ -141,3 +141,22 @@
 "settings.backup_confirm_message" = "Adds saved cities, sets the default location, and updates reminder settings from this file.";
 "settings.backup_imported" = "Settings imported.";
 "settings.backup_invalid" = "This file is not a supported Zmanim settings backup.";
+
+/* Next zman system actions */
+"live_activity.start" = "Start Live Activity";
+"live_activity.end" = "End Live Activity";
+"live_activity.alert_title" = "Live Activity";
+"live_activity.unavailable" = "Enable Live Activities for Zmanim in Settings.";
+"live_activity.expired" = "This zman has passed. Try again when the next zman appears.";
+"live_activity.failed" = "The Live Activity couldn’t start.";
+"widget.intent.reminder_identifier" = "Reminder identifier";
+"widget.intent.reminder_title" = "Reminder title";
+"widget.intent.reminder_body" = "Reminder message";
+"widget.intent.reminder_date" = "Reminder date";
+"widget.intent.reminder_enabled" = "Schedule reminder";
+"widget.reminder.add" = "Remind me at this zman";
+"widget.reminder.remove" = "Cancel reminder for this zman";
+"widget.reminder.expired" = "This zman is no longer upcoming.";
+"widget.reminder.permission" = "Allow notifications for Zmanim in Settings to set a reminder.";
+"widget.reminder.failed" = "The reminder couldn’t be scheduled.";
+"live_activity.dismiss" = "OK";
