@@ -4,6 +4,7 @@ import UserNotifications
 import os
 
 enum NotificationScheduler {
+    private static let scheduleQueue = NotificationScheduleQueue()
     static let categoryID = NotificationSchedulerConstants.categoryID
     static let snoozeActionID = NotificationSchedulerConstants.snoozeActionID
     static let openActionID = NotificationSchedulerConstants.openActionID
@@ -33,12 +34,30 @@ enum NotificationScheduler {
     }
 
     static func rescheduleIfAuthorized(settings: UserSettings, items: [ZmanItem], timeZone: TimeZone) async {
-        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
-        guard status == .authorized || status == .provisional else { return }
-        await schedule(settings: settings, items: items, timeZone: timeZone)
+        await enqueueSchedule(settings: settings, items: items, timeZone: timeZone, requiresAuthorization: true)
     }
 
     static func schedule(settings: UserSettings, items: [ZmanItem], timeZone: TimeZone) async {
+        await enqueueSchedule(settings: settings, items: items, timeZone: timeZone, requiresAuthorization: false)
+    }
+
+    private static func enqueueSchedule(
+        settings: UserSettings,
+        items: [ZmanItem],
+        timeZone: TimeZone,
+        requiresAuthorization: Bool
+    ) async {
+        let replacement = await scheduleQueue.enqueue {
+            if requiresAuthorization {
+                let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+                guard status == .authorized || status == .provisional else { return }
+            }
+            await replaceManagedRequests(settings: settings, items: items, timeZone: timeZone)
+        }
+        await replacement.value
+    }
+
+    private static func replaceManagedRequests(settings: UserSettings, items: [ZmanItem], timeZone: TimeZone) async {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests()
         // Only remove ordinary daily and special scheduled notifications. Do NOT remove active snoozes or tests.

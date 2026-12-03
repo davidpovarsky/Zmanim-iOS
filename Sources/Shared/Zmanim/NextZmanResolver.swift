@@ -14,7 +14,7 @@ public struct NextZmanResult: Equatable, Sendable {
 
 public enum NextZmanResolver {
     /// Finds the earliest upcoming zman from `allItems` after `now`.
-    /// Accurately flags whether the zman occurs tomorrow or on a later local day in `timeZone`.
+    /// Labels future days in the selected location's time zone.
     public static func resolve(
         allItems: [ZmanItem],
         now: Date,
@@ -29,24 +29,7 @@ public enum NextZmanResolver {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
 
-        if calendar.isDate(nextItem.date, inSameDayAs: now) {
-            return NextZmanResult(item: nextItem, isTomorrow: false, dayLabel: nil)
-        }
-
-        let isEnglish = (locale.language.languageCode?.identifier ?? (locale.identifier.hasPrefix("en") ? "en" : "he")) == "en"
-        let tomorrowLabel = isEnglish ? "Tomorrow" : "מחר"
-
-        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now),
-           calendar.isDate(nextItem.date, inSameDayAs: tomorrow) {
-            return NextZmanResult(item: nextItem, isTomorrow: true, dayLabel: tomorrowLabel)
-        }
-
-        let formatter = DateFormatter()
-        formatter.calendar = calendar
-        formatter.timeZone = timeZone
-        formatter.locale = locale
-        formatter.dateFormat = "EEEE"
-        let dayName = formatter.string(from: nextItem.date)
-        return NextZmanResult(item: nextItem, isTomorrow: true, dayLabel: dayName)
+        let day = ZmanDayResolver.upcomingDay(for: nextItem.date, relativeTo: now, calendar: calendar, locale: locale)
+        return NextZmanResult(item: nextItem, isTomorrow: day.isTomorrow, dayLabel: day.label)
     }
 }

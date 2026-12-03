@@ -75,8 +75,8 @@ public actor METNorwayWeatherClient {
         // 2. Build URL with at most 4 decimals of precision per MET Norway guidelines
         var components = URLComponents(string: "https://api.met.no/weatherapi/locationforecast/2.0/compact")
         components?.queryItems = [
-            URLQueryItem(name: "lat", value: String(format: "%.4f", latitude)),
-            URLQueryItem(name: "lon", value: String(format: "%.4f", longitude))
+            URLQueryItem(name: "lat", value: WeatherCache.requestCoordinate(latitude)),
+            URLQueryItem(name: "lon", value: WeatherCache.requestCoordinate(longitude))
         ]
 
         guard let url = components?.url else {
@@ -92,7 +92,9 @@ public actor METNorwayWeatherClient {
         )
 
         // Conditional HTTP header
-        if !force, let lastModified = await cache.getLastModified(latitude: latitude, longitude: longitude) {
+        if !force, let lastModified = await cache.getLastModified(
+            latitude: latitude, longitude: longitude, timeZoneID: timeZone.identifier
+        ) {
             request.setValue(lastModified, forHTTPHeaderField: "If-Modified-Since")
         }
 
@@ -104,8 +106,11 @@ public actor METNorwayWeatherClient {
 
         // Handle 304 Not Modified
         if http.statusCode == 304 {
+            guard !force else { throw METWeatherError.serverError(http.statusCode) }
             let expiresAt = Self.parseExpiresDate(from: http)
-            await cache.refreshExpiration(latitude: latitude, longitude: longitude, newExpiresAt: expiresAt)
+            await cache.refreshExpiration(
+                latitude: latitude, longitude: longitude, timeZoneID: timeZone.identifier, newExpiresAt: expiresAt
+            )
             if let cached = await cache.getCached(
                 latitude: latitude,
                 longitude: longitude,

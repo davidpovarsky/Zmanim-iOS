@@ -3,6 +3,18 @@ import XCTest
 
 final class WidgetTimelinePageTests: XCTestCase {
 
+    func testEventTransitionKeepsAdjacentMidnightAndPageExpiry() {
+        let now = Date(timeIntervalSince1970: 100_000)
+        let event = ZmanItem(key: "sunset", hebrewTitle: "שקיעה", englishTitle: "Sunset",
+                             icon: "sunset", date: now.addingTimeInterval(2))
+        let midnight = now.addingTimeInterval(4)
+        let pageExpiry = now.addingTimeInterval(5)
+
+        XCTAssertEqual(WidgetDaySelector.timelineDates(
+            for: [event, event], now: now, nextDayStart: midnight, pageExpiration: pageExpiry
+        ), [now, event.date.addingTimeInterval(1), midnight, pageExpiry])
+    }
+
     // W03: At 15:00, upcoming items strictly exclude past morning zmanim
     func testW03_At1500UpcomingItemsExcludePastMorningTimes() {
         let timeZone = TimeZone(identifier: "Asia/Jerusalem")!

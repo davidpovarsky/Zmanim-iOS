@@ -202,6 +202,52 @@ final class UpcomingZmanPagerTests: XCTestCase {
         XCTAssertEqual(page0[0].dayLabel, "Tomorrow")
     }
 
+    func testLaterDayFallbackUsesSelectedCityWeekdayAcrossDST() throws {
+        let timeZone = try XCTUnwrap(TimeZone(identifier: "America/New_York"))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+
+        let reference = try XCTUnwrap(calendar.date(from: DateComponents(
+            year: 2026, month: 10, day: 31, hour: 23, minute: 30
+        )))
+        let tomorrow = try XCTUnwrap(calendar.date(from: DateComponents(
+            year: 2026, month: 11, day: 1, hour: 5
+        )))
+        let later = try XCTUnwrap(calendar.date(from: DateComponents(
+            year: 2026, month: 11, day: 3, hour: 23, minute: 45
+        )))
+
+        for (language, tomorrowLabel, laterLabel) in [
+            ("he_IL", "מחר", "יום שלישי"),
+            ("en_US", "Tomorrow", "Tuesday")
+        ] {
+            let locale = Locale(identifier: language)
+            for (date, isTomorrow, label) in [(tomorrow, true, tomorrowLabel), (later, false, laterLabel)] {
+                let item = ZmanItem(key: "zman", hebrewTitle: "זמן", englishTitle: "Zman", icon: "sun", date: date)
+                let pager = UpcomingZmanPager(allItems: [item], referenceDate: reference, timeZone: timeZone, locale: locale)
+                let entry = try XCTUnwrap(pager.items(for: 0).first)
+                XCTAssertEqual(entry.isTomorrow, isTomorrow, language)
+                XCTAssertEqual(entry.dayLabel, label, language)
+
+                let next = try XCTUnwrap(NextZmanResolver.resolve(allItems: [item], now: reference, timeZone: timeZone, locale: locale))
+                XCTAssertEqual(next.isTomorrow, isTomorrow, language)
+                XCTAssertEqual(next.dayLabel, label, language)
+            }
+        }
+    }
+
+    func testNonpositivePageSizeUsesOneItemPages() {
+        let reference = Date(timeIntervalSince1970: 100_000)
+        let items = ["sunrise", "sunset"].enumerated().map { index, key in
+            ZmanItem(key: key, hebrewTitle: key, englishTitle: key, icon: "sun",
+                     date: reference.addingTimeInterval(Double(index)))
+        }
+        let pager = UpcomingZmanPager(allItems: items, referenceDate: reference, timeZone: .gmt, pageSize: 0)
+
+        XCTAssertEqual(pager.pageCount, 2)
+        XCTAssertEqual(pager.items(for: 1).map(\.item.key), ["sunset"])
+    }
+
     // 5. Wrap-around cyclic navigation
     func testCyclicWrapAround() {
         let timeZone = TimeZone(identifier: "UTC")!

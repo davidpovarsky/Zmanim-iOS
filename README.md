@@ -28,3 +28,15 @@ The Xcode project is generated deterministically from `project.yml` using XcodeG
 
 ## Build & CI
 Every push runs the macOS GitHub Actions workflow (`.github/workflows/build-unsigned-ipa.yml`), generates the Xcode project with XcodeGen, executes unit and UI test suites on an iOS Simulator, captures authentic widget and weather diagnostics, packages `Payload/Zmanim.app` as `Zmanim-unsigned.ipa`, and verifies embedded extension points and bundle identifiers.
+
+## Moving settings from SideStore to TestFlight
+
+Keep the SideStore installation on your device. In a version with settings transfer,
+open Notifications, then use **Export settings** to save the file in Files. Open the
+TestFlight installation and choose **Import settings** from the same section.
+This imports saved cities and their original IDs, the default location, and reminder
+settings. Grant location and notification permissions on the new installation and
+add its widgets again. Widget placement and pending notifications are managed by iOS.
+
+The XcodeGen AppStore configuration uses the iTorah distribution identifiers and
+its App Group. The Debug and Release configurations retain the SideStore identifiers.

@@ -715,6 +715,39 @@ public final class AppModel: ObservableObject {
         }
     }
 
+    func settingsBackup() -> ZmanimSettingsBackup {
+        ZmanimSettingsBackup(
+            settings: settings,
+            locations: locationPreferences,
+            quickReminderEnabled: AppGroupStore.quickReminderEnabled
+        )
+    }
+
+    func importSettingsBackup(_ backup: ZmanimSettingsBackup) async throws {
+        let current: LocationPreferences
+        switch LocationPreferencesStore.loadPreferencesResult() {
+        case .loaded(let preferences):
+            current = preferences
+        case .noPreferencesYet:
+            current = LocationPreferences()
+        case .storeUnavailable:
+            throw LocationStoreError.storeUnavailable
+        case .corruptData(let reason):
+            throw LocationStoreError.corruptData(reason)
+        }
+
+        let preferences = backup.mergingLocations(into: current)
+        try LocationPreferencesStore.savePreferencesThrowing(
+            preferences, updating: backup.mergingSettings(into: settings)
+        )
+        AppGroupStore.quickReminderEnabled = backup.quickReminderEnabled
+        settings = AppGroupStore.loadSettings()
+        locationPreferences = preferences
+        WidgetCenter.shared.reloadAllTimelines()
+        await selectActiveChoice(preferences.defaultChoice)
+        await rescheduleNotificationsForDefaultLocation()
+    }
+
     public func saveSettings() async {
         AppGroupStore.saveSettings(settings)
         await rescheduleNotificationsForDefaultLocation()

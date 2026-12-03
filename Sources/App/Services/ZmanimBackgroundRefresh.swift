@@ -7,7 +7,8 @@ import OneBusAwayWeatherCore
 
 /// Opportunistic iOS-managed refresh, not a guaranteed periodic scheduler.
 enum ZmanimBackgroundRefresh {
-    static let identifier = "com.davidpovarsky.Zmanim.refresh"
+    static let identifier = (Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])?
+        .first ?? "com.davidpovarsky.Zmanim.refresh"
 
     static func register() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: nil) { task in
@@ -40,7 +41,8 @@ enum ZmanimBackgroundRefresh {
         let expired = delivered.filter { notification in
             let id = notification.request.identifier
             guard id.hasPrefix("zmanim.") else { return false }
-            if let seconds = notification.request.content.userInfo["zmanTime"] as? NSNumber {
+            if !id.hasPrefix("zmanim.snooze."), !id.hasPrefix("zmanim.test."),
+               let seconds = notification.request.content.userInfo["zmanTime"] as? NSNumber {
                 return Date(timeIntervalSince1970: seconds.doubleValue).addingTimeInterval(120) < now
             }
             return notification.date.addingTimeInterval(120) < now
@@ -56,6 +58,7 @@ enum ZmanimBackgroundRefresh {
         let identity = prefs.defaultChoice.identity
         guard var snapshot = LocationSnapshotStore.loadSnapshot(for: identity),
               let zone = snapshot.validTimeZone else { return false }
+        let startingUpdate = snapshot.updatedAt
         let location = CLLocation(latitude: snapshot.latitude, longitude: snapshot.longitude)
         do {
             async let zmanim = HebcalService.fetchDays(location: location, timeZone: zone, count: 8)
@@ -65,16 +68,23 @@ enum ZmanimBackgroundRefresh {
             async let weather = METNorwayWeatherClient.shared.fetchForecast(
                 latitude: snapshot.latitude, longitude: snapshot.longitude, timeZone: zone)
             let items = try await zmanim
-            let calendarEvents = try await events
+            if let calendarEvents = try? await events {
+                snapshot.calendarEvents = calendarEvents
+            }
+            guard !Task.isCancelled,
+                  LocationSnapshotStore.loadSnapshot(for: identity)?.updatedAt == startingUpdate else { return false }
+
             snapshot.items = items
-            snapshot.calendarEvents = calendarEvents
             snapshot.updatedAt = Date()
             guard LocationSnapshotStore.saveSnapshot(snapshot, for: identity) else { return false }
-            _ = AppGroupStore.saveSnapshot(snapshot)
             WidgetCenter.shared.reloadAllTimelines()
+            guard LocationPreferencesStore.loadPreferences().defaultChoice.identity == identity else { return true }
+            _ = AppGroupStore.saveSnapshot(snapshot)
             await NotificationScheduler.rescheduleIfAuthorized(
                 settings: AppGroupStore.loadSettings(), items: items, timeZone: zone)
             if let forecast = try? await weather,
+               !Task.isCancelled,
+               LocationPreferencesStore.loadPreferences().defaultChoice.identity == identity,
                let hour = forecast.hours.min(by: {
                    abs($0.time.timeIntervalSinceNow) < abs($1.time.timeIntervalSinceNow)
                }) {

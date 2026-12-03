@@ -27,6 +27,7 @@ struct NotificationSettingsView: View {
 
                     saveButton
 
+                    SettingsTransferCard()
                     #if DEBUG
                     NavigationLink(String(localized: "settings.debug_diagnostics")) {
                         DebugDiagnosticsView()

@@ -53,6 +53,13 @@ public enum LocationPreferencesStore {
 
     /// Atomically saves preferences and performs read-back verification.
     public static func savePreferencesThrowing(_ preferences: LocationPreferences) throws {
+        try savePreferencesThrowing(preferences, updating: AppGroupStore.loadSettings())
+    }
+
+    static func savePreferencesThrowing(
+        _ preferences: LocationPreferences,
+        updating settings: UserSettings
+    ) throws {
         guard let defaults else {
             throw LocationStoreError.storeUnavailable
         }
@@ -72,7 +79,9 @@ public enum LocationPreferencesStore {
             throw LocationStoreError.readbackVerificationFailed
         }
 
-        syncLegacyUserSettings(from: preferences)
+        guard AppGroupStore.saveSettings(settingsWithLegacyLocationFields(settings, from: preferences)) else {
+            throw LocationStoreError.persistenceFailed
+        }
     }
 
     @discardableResult
@@ -291,8 +300,11 @@ public enum LocationPreferencesStore {
         return migrated
     }
 
-    private static func syncLegacyUserSettings(from preferences: LocationPreferences) {
-        var settings = AppGroupStore.loadSettings()
+    private static func settingsWithLegacyLocationFields(
+        _ original: UserSettings,
+        from preferences: LocationPreferences
+    ) -> UserSettings {
+        var settings = original
         switch preferences.defaultChoice {
         case .current:
             settings.locationMode = .current
@@ -319,6 +331,6 @@ public enum LocationPreferencesStore {
                 )
             }
         }
-        AppGroupStore.saveSettings(settings)
+        return settings
     }
 }

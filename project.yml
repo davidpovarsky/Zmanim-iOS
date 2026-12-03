@@ -4,13 +4,24 @@ options:
   developmentLanguage: he
   deploymentTarget:
     iOS: "17.0"
+configs:
+  Debug: debug
+  Release: release
+  AppStore: release
 settings:
   base:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
     DEVELOPMENT_LANGUAGE: he
+    ZMANIM_APP_GROUP: group.com.davidpovarsky.zmanim
+  configs:
+    AppStore:
+      DEVELOPMENT_TEAM: NA6HPWARQ2
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: Apple Distribution
+      ZMANIM_APP_GROUP: group.com.itorah.zmanim
 packages:
   SwiftUISky:
     path: Packages/SwiftUISky
@@ -30,9 +41,18 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.davidpovarsky.Zmanim
         DEVELOPMENT_LANGUAGE: he
         CODE_SIGN_ENTITLEMENTS: Supporting/Zmanim.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        AppStore:
+          PRODUCT_BUNDLE_IDENTIFIER: com.itorah.zmanim
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: iTorah Zmanim App Store
     info:
       path: Supporting/Zmanim-Info.plist
       properties:
+        ZmanimAppGroup: $(ZMANIM_APP_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations:
           - he
@@ -42,7 +62,8 @@ targets:
         UILaunchScreen: {}
         NSLocationWhenInUseUsageDescription: "המיקום משמש לחישוב זמני היום המדויקים באזור שלך."
         NSSupportsLiveActivities: true
-        BGTaskSchedulerPermittedIdentifiers: [com.davidpovarsky.Zmanim.refresh]
+        ITSAppUsesNonExemptEncryption: false
+        BGTaskSchedulerPermittedIdentifiers: ["$(PRODUCT_BUNDLE_IDENTIFIER).refresh"]
         UIBackgroundModes: [fetch]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
@@ -78,9 +99,16 @@ targets:
         DEVELOPMENT_LANGUAGE: he
         APPLICATION_EXTENSION_API_ONLY: YES
         CODE_SIGN_ENTITLEMENTS: Supporting/ZmanimWidgets.entitlements
+      configs:
+        AppStore:
+          PRODUCT_BUNDLE_IDENTIFIER: com.itorah.zmanim.widgets
+          PROVISIONING_PROFILE_SPECIFIER: iTorah Zmanim Widgets App Store
     info:
       path: Supporting/ZmanimWidgets-Info.plist
       properties:
+        ZmanimAppGroup: $(ZMANIM_APP_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations:
           - he
@@ -98,6 +126,7 @@ targets:
       - Sources/Shared/SolarArcGeometry.swift
       - Sources/Shared/SolarPhase.swift
       - Sources/Shared/NotificationSkyState.swift
+      - Sources/Shared/ZmanimAppGroup.swift
       - path: Resources
         buildPhase: resources
     resources:
@@ -114,9 +143,16 @@ targets:
         APPLICATION_EXTENSION_API_ONLY: YES
         CODE_SIGN_ENTITLEMENTS: Supporting/ZmanimWidgets.entitlements
         OTHER_LDFLAGS: ["$(inherited)", "-framework", "UserNotificationsUI", "-framework", "UserNotifications"]
+      configs:
+        AppStore:
+          PRODUCT_BUNDLE_IDENTIFIER: com.itorah.zmanim.notification-content
+          PROVISIONING_PROFILE_SPECIFIER: iTorah Zmanim Notification Content App Store
     info:
       path: Supporting/ZmanimNotificationContent-Info.plist
       properties:
+        ZmanimAppGroup: $(ZMANIM_APP_GROUP)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations:
           - he

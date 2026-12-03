@@ -12,6 +12,7 @@ public struct ZmanEntry: TimelineEntry, Sendable {
     public let locationKey: String
     public let customCityName: String?
     public let isPlaceholder: Bool
+    let pendingQuickReminderIDs: Set<String>
 
     public init(
         date: Date,
@@ -23,7 +24,8 @@ public struct ZmanEntry: TimelineEntry, Sendable {
         isGPS: Bool = false,
         locationKey: String = "default",
         customCityName: String? = nil,
-        isPlaceholder: Bool = false
+        isPlaceholder: Bool = false,
+        pendingQuickReminderIDs: Set<String> = []
     ) {
         self.date = date
         self.snapshot = snapshot
@@ -35,6 +37,7 @@ public struct ZmanEntry: TimelineEntry, Sendable {
         self.locationKey = locationKey
         self.customCityName = customCityName
         self.isPlaceholder = isPlaceholder
+        self.pendingQuickReminderIDs = pendingQuickReminderIDs
     }
 
     public var next: ZmanItem? {
@@ -137,11 +140,34 @@ public struct ZmanWidgetView: View {
                 }
                 Text(displayCityName).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
                 Spacer()
-                Button(intent: ToggleQuickReminderIntent()) {
-                    Image(systemName: AppGroupStore.quickReminderEnabled ? "bell.fill" : "bell")
+                if !entry.isPlaceholder, let next = entry.next {
+                    quickReminderButton(for: next)
                 }
-                .font(.caption)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func quickReminderButton(for item: ZmanItem) -> some View {
+        let identifier = ToggleQuickReminderIntent.identifier(for: item, locationKey: entry.locationKey)
+        let isScheduled = entry.pendingQuickReminderIDs.contains(identifier)
+        if isScheduled || entry.state == nil {
+            let timeMessage = String(
+                format: NSLocalizedString("notification.time_arrived_time", comment: ""),
+                nextTime
+            )
+            let body = displayCityName.isEmpty ? timeMessage : "\(displayCityName) · \(timeMessage)"
+            Button(intent: ToggleQuickReminderIntent(
+                identifier: identifier,
+                title: item.displayTitle,
+                body: body,
+                date: item.date,
+                shouldSchedule: !isScheduled
+            )) {
+                Image(systemName: isScheduled ? "bell.fill" : "bell")
+            }
+            .font(.caption)
+            .accessibilityLabel(Text(LocalizedStringKey(isScheduled ? "widget.reminder.remove" : "widget.reminder.add")))
         }
     }
 
@@ -217,30 +243,36 @@ public struct ZmanWidgetView: View {
                 )
                 let itemsToShow = pager.items(for: entry.pageIndex)
 
-                VStack(spacing: 6) {
-                    ForEach(itemsToShow) { upcoming in
-                        HStack {
-                            Image(systemName: upcoming.item.icon)
-                                .font(.system(size: 15))
-                                .frame(width: 25)
-                                .foregroundStyle(upcoming.item.date > entry.date ? Color.primary : Color.secondary)
-                            Text(upcoming.item.displayTitle)
-                                .font(.subheadline)
-                                .foregroundStyle(upcoming.item.date > entry.date ? Color.primary : Color.secondary)
-                            if let label = upcoming.dayLabel {
-                                Text(label)
-                                    .font(.system(size: 10, weight: .bold))
-                                    .padding(.horizontal, 5)
-                                    .padding(.vertical, 2)
-                                    .background(Color.orange.opacity(0.18))
-                                    .foregroundStyle(Color.orange)
-                                    .clipShape(Capsule())
+                if itemsToShow.isEmpty {
+                    Text("widget.no_data")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    VStack(spacing: 6) {
+                        ForEach(itemsToShow) { upcoming in
+                            HStack {
+                                Image(systemName: upcoming.item.icon)
+                                    .font(.system(size: 15))
+                                    .frame(width: 25)
+                                    .foregroundStyle(upcoming.item.date > entry.date ? Color.primary : Color.secondary)
+                                Text(upcoming.item.displayTitle)
+                                    .font(.subheadline)
+                                    .foregroundStyle(upcoming.item.date > entry.date ? Color.primary : Color.secondary)
+                                if let label = upcoming.dayLabel {
+                                    Text(label)
+                                        .font(.system(size: 10, weight: .bold))
+                                        .padding(.horizontal, 5)
+                                        .padding(.vertical, 2)
+                                        .background(Color.orange.opacity(0.18))
+                                        .foregroundStyle(Color.orange)
+                                        .clipShape(Capsule())
+                                }
+                                Spacer()
+                                Text(time(upcoming.item.date))
+                                    .monospacedDigit()
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(upcoming.item.date > entry.date ? Color.primary : Color.secondary)
                             }
-                            Spacer()
-                            Text(time(upcoming.item.date))
-                                .monospacedDigit()
-                                .font(.subheadline.bold())
-                                .foregroundStyle(upcoming.item.date > entry.date ? Color.primary : Color.secondary)
                         }
                     }
                 }
